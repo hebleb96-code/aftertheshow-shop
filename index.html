@@ -10,11 +10,11 @@
     gtag('js', new Date());
     gtag('config', 'G-EFZYL7ZCVF');
   </script>
-  <link rel="icon" href="ats-logo.png?v=2" />
+  <link rel="icon" href="ats-logo.png?v=3" />
   <title>After the Show — Men's Streetwear</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0a0a0b;
@@ -31,7 +31,7 @@
       --radius: 2px;
       --max: 1120px;
       --font-sans: "DM Sans", system-ui, sans-serif;
-      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-display: "DM Sans", system-ui, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -87,28 +87,25 @@
     }
 
     .logo {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      letter-spacing: 0.02em;
-      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      line-height: 0;
     }
 
-
-    .nav-inner { height: 4.6rem; }
+    .nav-inner { height: 4.75rem; }
     .logo img {
       display: block;
-      height: 3.15rem;
+      height: 3.45rem;
       width: auto;
-    }
-    .logo span {
-      color: var(--muted);
-      font-style: italic;
-      margin-left: 0.35rem;
-      font-size: 0.95rem;
+      background: transparent;
+      object-fit: contain;
     }
 
     .nav-cta {
+      font-family: var(--font-sans);
       font-size: 0.7rem;
+      font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding: 0.55rem 0.9rem;
@@ -230,17 +227,18 @@
     }
 
     .hero h1 {
-      font-family: var(--font-serif);
-      font-weight: 400;
+      font-family: var(--font-display);
+      font-weight: 500;
       font-size: clamp(3.2rem, 9vw, 6.5rem);
       line-height: 0.95;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       max-width: 12ch;
       margin-bottom: 1.5rem;
     }
 
     .hero h1 em {
-      font-style: italic;
+      font-style: normal;
       color: #d4cfc4;
     }
 
@@ -266,7 +264,9 @@
       justify-content: center;
       gap: 0.5rem;
       padding: 0.9rem 1.4rem;
+      font-family: var(--font-sans);
       font-size: 0.72rem;
+      font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       transition: all 0.2s ease;
@@ -333,11 +333,12 @@
     }
 
     .section-head h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      line-height: 1.15;
+      text-transform: uppercase;
     }
 
     .section-head p {
@@ -621,17 +622,20 @@
     }
 
     .card-body h3 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 400;
-      letter-spacing: 0.01em;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      line-height: 1.35;
+      text-transform: uppercase;
     }
 
     .card-body p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      font-weight: 300;
-      line-height: 1.45;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
       flex: 1;
     }
 
@@ -645,9 +649,10 @@
     }
 
     .price {
-      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.08em;
     }
 
     .price-note {
@@ -714,9 +719,11 @@
     }
 
     .dev-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      font-weight: 400;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       margin-bottom: 0.65rem;
     }
 
@@ -756,16 +763,19 @@
     }
 
     .about blockquote {
-      font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 3.2vw, 2.1rem);
-      font-weight: 400;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: 0.04em;
       color: #e8e4dc;
     }
 
     .about blockquote em {
-      font-style: italic;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--accent);
     }
 
@@ -798,10 +808,12 @@
     }
 
     .footer h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 400;
-      margin-bottom: 0.5rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
     }
 
     .footer-top > div > p {
@@ -862,9 +874,12 @@
     }
 
     .footer-brand {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      margin-bottom: 0.75rem;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
     }
 
     .footer-links {
@@ -910,7 +925,9 @@
       section { padding: 3.5rem 0; }
       .grid { gap: 0.85rem; }
       .card-body { padding: 0.9rem; }
-      .card-body h3 { font-size: 1.15rem; }
+      .card-body h3 { font-size: 0.74rem; letter-spacing: 0.1em; }
+      .logo img { height: 3.2rem; }
+      .nav-inner { height: 4.45rem; }
     }
 
     /* Product photo placeholders + view hint */
@@ -1084,10 +1101,12 @@
     }
 
     .viewer-info h3 {
-      font-family: var(--font-serif);
-      font-size: 1.85rem;
-      font-weight: 400;
-      letter-spacing: 0.01em;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1.3;
+      text-transform: uppercase;
     }
 
     .viewer-info p {
@@ -1131,7 +1150,9 @@
     }
 
     .nav-bag {
+      font-family: var(--font-sans);
       font-size: 0.7rem;
+      font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding: 0.55rem 0.9rem;
@@ -1245,9 +1266,11 @@
     }
 
     .drawer-head h2 {
-      font-family: var(--font-serif);
-      font-size: 1.75rem;
-      font-weight: 400;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
     }
 
     .drawer-close {
@@ -1297,9 +1320,11 @@
     }
 
     .cart-item-name {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      font-weight: 400;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .cart-item-meta {
@@ -1408,10 +1433,12 @@
     }
 
     .checkout-panel h2 {
-      font-family: var(--font-serif);
-      font-size: 1.85rem;
-      font-weight: 400;
-      margin-bottom: 0.35rem;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
     }
 
     .checkout-note {
@@ -1578,11 +1605,12 @@
     }
 
     .welcome-card h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 5vw, 2.35rem);
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      line-height: 1.15;
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      line-height: 1.3;
+      text-transform: uppercase;
       margin-bottom: 0.55rem;
     }
 
@@ -1656,9 +1684,11 @@
     }
 
     .welcome-code {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 6vw, 2.6rem);
-      letter-spacing: 0.08em;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       color: var(--accent);
       margin: 0.35rem 0 0.7rem;
     }
@@ -1715,7 +1745,7 @@
       visibility: hidden;
       transform: translateY(-4px);
       transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
-      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+      font-family: var(--font-sans);
     }
     .nav-drop.open .nav-drop-menu {
       opacity: 1;
@@ -1834,10 +1864,10 @@
     @media (max-width: 640px) {
       .hero-meta {
         left: 0.75rem;
-        right: 0.75rem;
+        right: auto;
         bottom: 1.6rem;
-        justify-content: space-between;
-        gap: 1rem;
+        justify-content: flex-start;
+        gap: 1.6rem;
         font-size: 0.58rem;
         letter-spacing: 0.16em;
       }
@@ -1851,7 +1881,7 @@
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a href="#" class="logo" aria-label="After the Show"><img src="ats-logo.png?v=2" alt="ATS" /></a>
+      <a href="#" class="logo" aria-label="After the Show"><img src="ats-logo.png?v=3" alt="ATS" /></a>
       <div class="nav-actions">
         <div class="nav-drop" id="nav-drop">
           <button class="nav-cta nav-drop-btn" type="button" id="drop-btn" aria-haspopup="true" aria-expanded="false" aria-controls="drop-menu">
@@ -1877,8 +1907,8 @@
       <div class="hero-bg" aria-hidden="true">
         <img class="hero-still" src="city/hero-dtla-drone-poster.jpg" alt="" />
         <video class="hero-video" autoplay muted loop playsinline poster="city/hero-dtla-drone-poster.jpg" preload="metadata">
-          <source src="hero-dtla.webm?v=drone2" type="video/webm" />
-          <source src="hero-dtla.mp4?v=drone2" type="video/mp4" />
+          <source src="hero-dtla.webm?v=drone3" type="video/webm" />
+          <source src="hero-dtla.mp4?v=drone3" type="video/mp4" />
         </video>
       </div>
       <div class="wrap">
@@ -1891,7 +1921,6 @@
       <div class="hero-meta">
         <div><strong>Streetwear concept</strong> Specialty effects</div>
         <div><strong>Made for</strong> Collectors</div>
-        <div><strong>Drop</strong> 001</div>
       </div>
     </section>
 
