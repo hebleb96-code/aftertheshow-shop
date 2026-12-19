@@ -10,7 +10,8 @@
     gtag('js', new Date());
     gtag('config', 'G-EFZYL7ZCVF');
   </script>
-  <title>After the Show — Men's LA Streetwear</title>
+  <link rel="icon" href="ats-logo.png?v=2" />
+  <title>After the Show — Men's Streetwear</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
@@ -92,6 +93,13 @@
       font-weight: 400;
     }
 
+
+    .nav-inner { height: 4.6rem; }
+    .logo img {
+      display: block;
+      height: 3.15rem;
+      width: auto;
+    }
     .logo span {
       color: var(--muted);
       font-style: italic;
@@ -128,18 +136,53 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 70% 20%, rgba(180, 90, 110, 0.18), transparent 55%),
-        radial-gradient(ellipse 50% 40% at 15% 80%, rgba(196, 168, 130, 0.1), transparent 50%),
-        radial-gradient(ellipse 40% 50% at 90% 70%, rgba(60, 80, 100, 0.2), transparent 45%),
-        linear-gradient(180deg, #0c0c0e 0%, #0a0a0b 40%, #080809 100%);
+      overflow: hidden;
       z-index: 0;
+      background: #080809;
+    }
+
+    .hero-bg .hero-still,
+    .hero-bg .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    .hero-still {
+      z-index: 0;
+      transform-origin: center 35%;
+      animation: hero-kenburns 20s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .hero-video {
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .hero-bg.is-playing .hero-video {
+      opacity: 1;
+    }
+
+    .hero-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(8,8,9,0.42) 0%, rgba(8,8,9,0.22) 38%, rgba(8,8,9,0.78) 100%);
     }
 
     .hero-bg::after {
       content: "";
       position: absolute;
       inset: 0;
+      z-index: 3;
+      pointer-events: none;
       background:
         linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.02) 50%, transparent 60%),
         repeating-linear-gradient(
@@ -149,6 +192,20 @@
           rgba(255,255,255,0.012) 80px,
           rgba(255,255,255,0.012) 81px
         );
+    }
+
+    @keyframes hero-kenburns {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video { display: none !important; }
+      .hero-still {
+        animation: none;
+        transform: none;
+        will-change: auto;
+      }
     }
 
     .hero .wrap { position: relative; z-index: 1; }
@@ -1619,14 +1676,194 @@
       .welcome-form { flex-direction: column; }
       .welcome-form button { width: 100%; }
     }
+
+    /* DROP dropdown */
+    .nav-drop { position: relative; display: inline-flex; }
+    .nav-drop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      background: transparent;
+    }
+    .nav-drop-btn[aria-expanded="true"],
+    .nav-drop-btn[aria-expanded="true"]:hover {
+      background: transparent;
+      color: var(--text);
+      border-color: rgba(242, 239, 233, 0.4);
+    }
+    .nav-drop-chevron {
+      width: 7px;
+      height: 4px;
+      display: block;
+      opacity: 0.7;
+      transition: transform 0.25s ease, opacity 0.2s;
+    }
+    .nav-drop-btn:hover .nav-drop-chevron { opacity: 1; }
+    .nav-drop-btn[aria-expanded="true"] .nav-drop-chevron { transform: rotate(180deg); opacity: 1; }
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      right: 0;
+      min-width: 11.5rem;
+      padding: 0.3rem 0;
+      background: #0a0a0a;
+      border: 1px solid rgba(242, 239, 233, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      z-index: 120;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .nav-drop.open .nav-drop-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+    }
+    .nav-drop-menu::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      top: -0.65rem;
+      height: 0.65rem;
+    }
+    .drop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      width: 100%;
+      padding: 0.7rem 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .drop-item + .drop-item { border-top: 1px solid rgba(242, 239, 233, 0.07); }
+    .drop-item-live:hover,
+    .drop-item-live:focus-visible {
+      background: rgba(242, 239, 233, 0.06);
+      outline: none;
+    }
+    .drop-item-soon {
+      color: rgba(242, 239, 233, 0.32);
+      cursor: default;
+    }
+    .drop-soon {
+      font-size: 0.52rem;
+      letter-spacing: 0.2em;
+      color: rgba(242, 239, 233, 0.28);
+    }
+    @media (max-width: 640px) {
+      .nav-drop-menu { min-width: 10.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-drop-menu, .nav-drop-chevron { transition: none; }
+    }
+
+    /* Final hero wordmark: 08 Wide Monolith */
+    .hero { align-items: center; }
+    .hero .wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .hero h1.hero-wordmark {
+      margin: 0 0 1.9rem;
+      max-width: none;
+      line-height: 0;
+      width: min(840px, 82vw);
+    }
+    .hero-wordmark img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 2px 18px rgba(0,0,0,0.55));
+    }
+    .hero-time {
+      margin: 0 0 2.3rem;
+      line-height: 1;
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.35em;
+      padding-left: 0.35em;
+      color: #f2efe9;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.55);
+    }
+    @media (max-width: 640px) { .hero-time { margin: 0 0 1.9rem; font-size: 12px; } }
+    .hero .hero-actions { justify-content: center; }
+    .hero .hero-actions .btn-primary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(242,239,233,0.55);
+      padding: 0.85rem 2.2rem;
+      letter-spacing: 0.28em;
+    }
+    .hero .hero-actions .btn-primary:hover { background: rgba(242,239,233,0.1); }
+    /* Lower-left hero metadata row (restored) */
+    .hero-meta {
+      display: flex;
+      position: absolute;
+      left: max(1.25rem, calc((100% - var(--max)) / 2));
+      bottom: 2.4rem;
+      z-index: 2;
+      margin: 0;
+      padding: 0;
+      border-top: none;
+      gap: 3rem;
+      text-align: left;
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      color: rgba(242,239,233,0.62);
+      text-shadow: 0 1px 10px rgba(0,0,0,0.6);
+    }
+    .hero-meta > div { white-space: nowrap; }
+    .hero-meta strong {
+      color: rgba(242,239,233,0.92);
+      letter-spacing: 0.22em;
+      margin-bottom: 0.35rem;
+    }
+    @media (max-width: 640px) {
+      .hero-meta {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 1.6rem;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.16em;
+      }
+      .hero-meta strong { letter-spacing: 0.18em; margin-bottom: 0.3rem; }
+    }
+    @media (max-width: 640px) {
+      .hero h1.hero-wordmark { width: min(330px, 84vw); margin-bottom: 1.6rem; }
+    }
   </style>
 </head>
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a href="#" class="logo">After the Show <span>LA</span></a>
+      <a href="#" class="logo" aria-label="After the Show"><img src="ats-logo.png?v=2" alt="ATS" /></a>
       <div class="nav-actions">
-        <a class="nav-cta" href="#shop">Shop the drop</a>
+        <div class="nav-drop" id="nav-drop">
+          <button class="nav-cta nav-drop-btn" type="button" id="drop-btn" aria-haspopup="true" aria-expanded="false" aria-controls="drop-menu">
+            Drop
+            <svg class="nav-drop-chevron" viewBox="0 0 8 5" aria-hidden="true" focusable="false"><path d="M0.5 0.75 L4 4.25 L7.5 0.75" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="square"/></svg>
+          </button>
+          <div class="nav-drop-menu" id="drop-menu" role="menu" aria-label="Drops">
+            <a class="drop-item drop-item-live" role="menuitem" href="#shop" data-drop="001" tabindex="-1"><span>001</span></a>
+            <span class="drop-item drop-item-soon" role="menuitem" aria-disabled="true" data-drop="002" tabindex="-1"><span>002</span><span class="drop-soon">Soon</span></span>
+            <span class="drop-item drop-item-soon" role="menuitem" aria-disabled="true" data-drop="003" tabindex="-1"><span>003</span><span class="drop-soon">Soon</span></span>
+          </div>
+        </div>
         <button class="nav-bag" type="button" id="bag-btn" aria-label="Open bag">
           Bag
           <span class="bag-count" id="bag-count" hidden>0</span>
@@ -1637,19 +1874,24 @@
 
   <main>
     <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-bg" aria-hidden="true">
+        <img class="hero-still" src="city/hero-dtla-drone-poster.jpg" alt="" />
+        <video class="hero-video" autoplay muted loop playsinline poster="city/hero-dtla-drone-poster.jpg" preload="metadata">
+          <source src="hero-dtla.webm?v=drone2" type="video/webm" />
+          <source src="hero-dtla.mp4?v=drone2" type="video/mp4" />
+        </video>
+      </div>
       <div class="wrap">
-        <p class="hero-kicker">Men's streetwear · Los Angeles</p>
-        <h1>After <em>the</em> Show</h1>
-        <p class="hero-tag">3:14 AM. Still up.</p>
+        <h1 class="hero-wordmark"><img src="wordmarks/08-extended.svg" alt="After the Show" /></h1>
+        <p class="hero-time">03:14</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#shop">Shop the drop</a>
+          <a class="btn btn-primary" href="#shop">Shop</a>
         </div>
-        <div class="hero-meta">
-          <div><strong>Streetwear concept</strong> Specialty effects</div>
-          <div><strong>Made for</strong> After-hours wear</div>
-          <div><strong>Base</strong> Los Angeles</div>
-        </div>
+      </div>
+      <div class="hero-meta">
+        <div><strong>Streetwear concept</strong> Specialty effects</div>
+        <div><strong>Made for</strong> Collectors</div>
+        <div><strong>Drop</strong> 001</div>
       </div>
     </section>
 
@@ -1728,7 +1970,7 @@
 
           <article class="card" tabindex="0" role="button" aria-haspopup="dialog"
             data-name="LEFT BEHIND"
-            data-desc="Cream blank. Blood-splatter residue. FOUND / LOS ANGELES."
+            data-desc="Cream blank. Blood-splatter residue. FOUND / 3:14."
             data-price="$92"
             data-front="products/found-front.png"
             data-stripe="https://buy.stripe.com/test_14AaEZ0fq6p1d1iaMy5Ne04"
@@ -1740,7 +1982,7 @@
             </div>
             <div class="card-body">
               <h3>LEFT BEHIND</h3>
-              <p>Cream blank. Blood-splatter residue. FOUND / LOS ANGELES.</p>
+              <p>Cream blank. Blood-splatter residue. FOUND / 3:14.</p>
               <div class="card-foot">
                 <span class="price">$92</span>
               </div>
@@ -1843,10 +2085,10 @@
         </div>
         <div>
           <blockquote>
-            LA after-hours energy, cut into cloth. <em>Garment-first</em> streetwear — less logo, more texture.
+            <em>Cut first.</em> Abstract finishes, deliberate form.
           </blockquote>
           <p class="about-copy" style="margin-top: 1.25rem;">
-            After the Show is a men's streetwear project out of Los Angeles. We chase specialty finishes and silhouettes that hold up when the set wraps and the night starts.
+            After the Show is built around architectural cuts, heavyweight cloth, and experimental surfaces. Every piece starts with silhouette and proportion, shaped for collectors and made to hold a room without saying a word.
           </p>
         </div>
       </div>
@@ -1879,7 +2121,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 After the Show · Los Angeles</span>
+        <span>© 2026 After the Show</span>
         <span>By placing an order you agree to our <a href="shipping.html">Shipping</a> and <a href="returns.html">Returns</a> policies.</span>
       </div>
     </div>
@@ -1915,7 +2157,6 @@
           <button type="button" class="size-btn" data-size="XL">XL</button>
         </div>
         <button type="button" class="btn btn-primary" id="add-to-bag">Add to bag</button>
-        <button type="button" class="btn btn-ghost" id="get-notified">Get notified</button>
       </div>
     </div>
   </div>
@@ -1990,23 +2231,44 @@
     <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <button class="welcome-close" type="button" data-close-welcome aria-label="Close">×</button>
       <div id="welcome-offer">
-        <p class="welcome-kicker">Coming soon</p>
-        <h2 id="welcome-title">Get notified</h2>
-        <p class="welcome-line">Sign up and we’ll email you when the drop is available. 10% off your first order.</p>
+        <p class="welcome-kicker">First order</p>
+        <h2 id="welcome-title">10% off your first order</h2>
+        <p class="welcome-line">Drop alerts. No spam.</p>
         <form class="welcome-form" id="welcome-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe493QerQPuWLMnXTOzYaOZsaiEup3uGCbMOrkkXJkcDmTV1w/formResponse" method="POST" target="signup-sink">
           <input type="email" name="entry.1651860701" placeholder="Email address" required autocomplete="email" aria-label="Email address" />
-          <button type="submit">Get notified</button>
+          <button type="submit">Get the code</button>
         </form>
         <button type="button" class="welcome-skip" data-close-welcome>No thanks</button>
       </div>
       <div id="welcome-done" hidden>
         <p class="welcome-kicker">Your code</p>
         <p class="welcome-code">AFTER10</p>
-        <p class="welcome-use">Use AFTER10 on your first order when the drop goes live.</p>
+        <p class="welcome-use">Use AFTER10 at checkout.</p>
       </div>
     </div>
   </div>
 
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var bg = document.querySelector(".hero-bg");
+      var video = document.querySelector(".hero-video");
+      if (!video) return;
+      if (reduce) {
+        video.pause();
+        video.removeAttribute("autoplay");
+        if (video.parentNode) video.parentNode.removeChild(video);
+        return;
+      }
+      function markPlaying() {
+        if (bg) bg.classList.add("is-playing");
+      }
+      video.addEventListener("playing", markPlaying);
+      if (video.readyState >= 3 && !video.paused) markPlaying();
+      var play = video.play();
+      if (play && play.catch) play.catch(function () {});
+    })();
+  </script>
   <script>
     (function () {
       var CART_KEY = "ats-cart";
@@ -2303,10 +2565,6 @@
         btn.addEventListener("click", function () { setSize(btn.dataset.size); });
       });
       document.getElementById("add-to-bag").addEventListener("click", addToBag);
-      document.getElementById("get-notified").addEventListener("click", function () {
-        closeViewer();
-        document.dispatchEvent(new Event("ats-notify"));
-      });
 
       document.getElementById("bag-btn").addEventListener("click", openCart);
       drawer.querySelectorAll("[data-close-cart]").forEach(function (el) {
@@ -2361,7 +2619,7 @@
     })();
 
     (function () {
-      var KEY = "ats-notify";
+      var KEY = "ats-welcome";
       var welcome = document.getElementById("welcome");
       var offer = document.getElementById("welcome-offer");
       var done = document.getElementById("welcome-done");
@@ -2377,8 +2635,6 @@
       }
 
       function openWelcome() {
-        offer.hidden = false;
-        done.hidden = true;
         welcome.hidden = false;
         welcome.classList.add("open");
         document.body.classList.add("welcome-open");
@@ -2408,11 +2664,93 @@
         if (e.key === "Escape" && welcome.classList.contains("open")) closeWelcome();
       });
 
-      document.addEventListener("ats-notify", openWelcome);
-
       if (!seen()) {
-        setTimeout(openWelcome, 1500);
+        /* mock: no popup */
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      var wrap = document.getElementById("nav-drop");
+      if (!wrap) return;
+      var btn = document.getElementById("drop-btn");
+      var menu = document.getElementById("drop-menu");
+      var items = Array.prototype.slice.call(menu.querySelectorAll('[role="menuitem"]'));
+      var hoverTimer = null;
+      var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      var openedByHover = false;
+
+      function isOpen() { return wrap.classList.contains("open"); }
+      function open(focusIdx) {
+        wrap.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        if (typeof focusIdx === "number") items[focusIdx].focus();
+      }
+      function close(returnFocus) {
+        clearTimeout(hoverTimer);
+        wrap.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        openedByHover = false;
+        if (returnFocus) btn.focus();
+      }
+
+      btn.addEventListener("click", function () {
+        if (isOpen() && openedByHover) { openedByHover = false; return; }
+        if (isOpen()) close(false); else { open(); openedByHover = false; }
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          open(e.key === "ArrowDown" ? 0 : items.length - 1);
+          openedByHover = false;
+        }
+      });
+
+      if (canHover) {
+        wrap.addEventListener("mouseenter", function () {
+          clearTimeout(hoverTimer);
+          if (!isOpen()) { open(); openedByHover = true; }
+        });
+        wrap.addEventListener("mouseleave", function () {
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(function () { if (openedByHover) close(false); }, 180);
+        });
+      }
+
+      menu.addEventListener("keydown", function (e) {
+        var i = items.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+        else if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+        else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (e.key === "Tab") { close(false); }
+        else if (e.key === "Escape") { e.preventDefault(); close(true); }
+      });
+
+      items.forEach(function (item) {
+        item.addEventListener("click", function (e) {
+          if (item.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+          var href = item.getAttribute("href");
+          var target = document.querySelector(href);
+          close(false);
+          if (target) {
+            e.preventDefault();
+            var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+            if (history.replaceState) history.replaceState(null, "", href);
+          }
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (isOpen() && !wrap.contains(e.target)) close(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) close(true);
+      });
+      wrap.addEventListener("focusout", function (e) {
+        if (isOpen() && e.relatedTarget && !wrap.contains(e.relatedTarget)) close(false);
+      });
     })();
   </script>
 </body>
