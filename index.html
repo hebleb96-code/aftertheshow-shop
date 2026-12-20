@@ -1963,7 +1963,432 @@
       .hero-star { margin: -3.6px 0 22px; }
       .hero-star img { height: 42px; }
     }
+
+    /* ===== ACCOUNT drawer ===== */
+    /* Keep the nav bar crisp above the account scrim so the updated nav stays visible.
+       The hero content (.hero .wrap, z-index 1) shares the root stacking level with a z-auto fixed drawer,
+       so the drawer gets its own stacking level (222) above the nav (221), with backdrop/panel ordered inside it. */
+    body.account-open .nav { z-index: 221; }
+    #account-drawer.open { z-index: 222; }
+    #account-drawer .drawer-backdrop { top: var(--nav-h, 4.75rem); z-index: 0; }
+    #account-drawer .drawer-panel { z-index: 1; }
+    .acct-profile { flex: 1; display: flex; flex-direction: column; }
+    .acct-profile[hidden] { display: none; }
+
+    .nav-account { cursor: pointer; }
+    #account-drawer .drawer-panel { animation: acct-slide 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes acct-slide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { #account-drawer .drawer-panel { animation: none; } }
+
+    .account-body { padding: 0 1.35rem 1.6rem; display: flex; flex-direction: column; }
+
+    .acct-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid rgba(11,11,11,0.12);
+      margin: 0 -1.35rem;
+      padding: 0 1.35rem;
+    }
+    .acct-tabs[hidden] { display: none; }
+    .acct-tab {
+      position: relative;
+      padding: 1.2rem 0 1.05rem;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #7A766F;
+      cursor: pointer;
+      text-align: center;
+      transition: color 0.2s;
+    }
+    .acct-tab:hover { color: #0B0B0B; }
+    .acct-tab[aria-selected="true"] { color: #0B0B0B; }
+    .acct-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 1px;
+      background: #0B0B0B;
+    }
+    .acct-tab + .acct-tab::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 50%;
+      width: 1px; height: 0.8rem;
+      margin-top: -0.4rem;
+      background: rgba(11,11,11,0.12);
+    }
+
+    .acct-view { padding-top: 1.9rem; }
+    .acct-view[hidden] { display: none; }
+    .acct-lead {
+      font-size: 0.92rem;
+      font-weight: 300;
+      line-height: 1.55;
+      color: #6E6A63;
+      margin-bottom: 1.9rem;
+    }
+    .acct-kicker {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #0B0B0B;
+      margin-bottom: 0.9rem;
+    }
+
+    .acct-form { display: flex; flex-direction: column; gap: 1.35rem; }
+    .acct-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .acct-field { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+    .acct-field label {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6E6A63;
+    }
+    .acct-input { position: relative; }
+    .acct-field input {
+      width: 100%;
+      height: 3.1rem;
+      padding: 0 0.95rem;
+      border: 1px solid rgba(11,11,11,0.18);
+      border-radius: 0;
+      background: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #0B0B0B;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .acct-field input:focus { border-color: #0B0B0B; }
+    .acct-field input.has-toggle { padding-right: 4rem; }
+    .acct-toggle {
+      position: absolute;
+      top: 0; right: 0;
+      height: 100%;
+      padding: 0 0.95rem;
+      font-size: 0.56rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7A766F;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .acct-toggle:hover { color: #0B0B0B; }
+    .acct-hint {
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      color: #8A8781;
+      margin-top: -0.1rem;
+    }
+    .acct-forgot-row { display: flex; justify-content: flex-end; margin-top: -0.55rem; }
+    .acct-text-btn {
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7A766F;
+      cursor: pointer;
+      padding: 0.2rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .acct-text-btn:hover { color: #0B0B0B; border-bottom-color: #0B0B0B; }
+
+    .acct-primary {
+      width: 100%;
+      height: 3.25rem;
+      margin-top: 0.35rem;
+      background: #0B0B0B;
+      color: #FFFFFF;
+      border: 1px solid #0B0B0B;
+      border-radius: 0;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .acct-primary:hover { background: #2a2a2a; border-color: #2a2a2a; }
+    .acct-outline {
+      width: 100%;
+      height: 3.1rem;
+      background: transparent;
+      color: #0B0B0B;
+      border: 1px solid rgba(11,11,11,0.28);
+      border-radius: 0;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .acct-outline:hover { border-color: #0B0B0B; background: rgba(11,11,11,0.03); }
+
+    .acct-switch {
+      margin-top: 2.1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(11,11,11,0.12);
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: #6E6A63;
+    }
+    .acct-switch button {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #0B0B0B;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(11,11,11,0.3);
+      padding-bottom: 1px;
+      margin-left: 0.25rem;
+      transition: border-color 0.2s;
+    }
+    .acct-switch button:hover { border-bottom-color: #0B0B0B; }
+    .acct-legal {
+      margin-top: 1.4rem;
+      font-size: 0.68rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #8A8781;
+      text-align: center;
+    }
+    .acct-legal a { color: #6E6A63; border-bottom: 1px solid rgba(11,11,11,0.25); }
+    .acct-legal a:hover { color: #0B0B0B; }
+    .acct-back { align-self: flex-start; margin-top: 1.6rem; }
+    .acct-note {
+      margin-top: 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: #6E6A63;
+      text-align: center;
+    }
+    .acct-note[hidden] { display: none; }
+
+    /* Signed-in view */
+    .acct-member {
+      padding: 1.9rem 0 1.7rem;
+      border-bottom: 1px solid rgba(11,11,11,0.12);
+    }
+    .acct-member-label {
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8A8781;
+      margin-bottom: 0.7rem;
+    }
+    .acct-member-name {
+      font-size: 1.35rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: #0B0B0B;
+      line-height: 1.2;
+    }
+    .acct-member-email {
+      margin-top: 0.3rem;
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: #6E6A63;
+    }
+    .acct-section { padding: 1.5rem 0 1.55rem; border-bottom: 1px solid rgba(11,11,11,0.12); }
+    .acct-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .acct-section h3 {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #0B0B0B;
+    }
+    .acct-section-index {
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: #B5B1AA;
+    }
+    .acct-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: #6E6A63;
+    }
+    .acct-line strong { font-weight: 400; color: #0B0B0B; letter-spacing: 0.02em; }
+    .acct-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.55rem;
+      border: 1px solid rgba(11,11,11,0.18);
+      background: #F4F3EF;
+      font-size: 0.54rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6E6A63;
+      white-space: nowrap;
+    }
+    .acct-action {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #0B0B0B;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(11,11,11,0.3);
+      padding-bottom: 2px;
+      white-space: nowrap;
+      transition: border-color 0.2s;
+    }
+    .acct-action:hover { border-bottom-color: #0B0B0B; }
+    .acct-foot-signout {
+      margin-top: auto;
+      padding-top: 2.2rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-actions { gap: 0.4rem; }
+      .nav-actions .nav-cta,
+      .nav-actions .nav-bag { padding: 0.5rem 0.62rem; font-size: 0.62rem; letter-spacing: 0.12em; }
+      .nav-drop-btn { gap: 0.35rem; }
+      .acct-row { gap: 0.8rem; }
+    }
+    @media (max-width: 359px) {
+      .nav-actions { gap: 0.3rem; }
+      .nav-actions .nav-cta,
+      .nav-actions .nav-bag { padding: 0.48rem 0.48rem; font-size: 0.58rem; letter-spacing: 0.1em; }
+    }
   </style>
+
+<style id="pl-styles">
+  /* ===== Private List newsletter modal ===== */
+  #welcome { display: none !important; }
+  .pl {
+    position: fixed; inset: 0; z-index: 400;
+    display: none; align-items: center; justify-content: center;
+    padding: 1.5rem;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+  .pl.open { display: flex; }
+  .pl-scrim { position: absolute; inset: 0; background: rgba(11, 11, 11, 0.45); }
+  .pl-card {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 42% 58%; grid-template-rows: auto;
+    width: min(100%, 720px);
+    background: #FFFFFF;
+    border-radius: 0;
+    box-shadow: 0 30px 80px rgba(11, 11, 11, 0.22);
+    overflow: hidden;
+    animation: pl-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes pl-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .pl-media { position: relative; background: #0B0B0B; min-height: 440px; }
+  .pl-media img.pl-sky {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 52% 50%;
+    filter: grayscale(1) contrast(1.05) brightness(0.92);
+  }
+  .pl-media::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,11,11,0.05) 0%, rgba(11,11,11,0.0) 45%, rgba(11,11,11,0.55) 100%);
+  }
+  .pl-star { position: absolute; left: 1.6rem; bottom: 1.5rem; width: 26px; height: auto; z-index: 2; }
+  .pl-media-cap {
+    position: absolute; right: 1.4rem; bottom: 1.6rem; z-index: 2;
+    color: rgba(255,255,255,0.82); font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 400;
+  }
+  .pl-body[hidden] { display: none !important; }
+  .pl-body {
+    position: relative;
+    padding: 3.4rem 2.75rem 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+    text-align: left; color: #0B0B0B;
+  }
+  .pl-close {
+    position: absolute; top: 1rem; right: 1rem; z-index: 3;
+    width: 2rem; height: 2rem; display: grid; place-items: center;
+    background: transparent; border: 0; color: #0B0B0B; cursor: pointer;
+    font-size: 1.35rem; font-weight: 300; line-height: 1; padding: 0;
+    opacity: 0.7; transition: opacity 0.2s;
+  }
+  .pl-close:hover { opacity: 1; }
+  .pl-kicker {
+    font-size: 0.64rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: #6E6A63; font-weight: 500; margin: 0 0 1.1rem;
+  }
+  .pl-title {
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 1.55rem; font-weight: 400; letter-spacing: 0.2em;
+    text-transform: uppercase; line-height: 1.2; color: #0B0B0B; margin: 0 0 0.95rem;
+  }
+  .pl-copy {
+    font-size: 0.9rem; font-weight: 300; line-height: 1.6; color: #4A4742;
+    margin: 0 0 1.9rem; max-width: 30ch;
+  }
+  .pl-form { display: flex; flex-direction: column; gap: 0.7rem; margin: 0; }
+  .pl-form input {
+    width: 100%; box-sizing: border-box;
+    border: 1px solid rgba(11, 11, 11, 0.2); border-radius: 0;
+    background: #FFFFFF; color: #0B0B0B;
+    padding: 0.95rem 1rem; font: 300 0.9rem "DM Sans", system-ui, sans-serif;
+    outline: none; transition: border-color 0.2s; -webkit-appearance: none; appearance: none;
+  }
+  .pl-form input::placeholder { color: #8A8781; }
+  .pl-form input:focus { border-color: #0B0B0B; }
+  .pl-form button {
+    width: 100%; border: 1px solid #0B0B0B; border-radius: 0;
+    background: #0B0B0B; color: #FFFFFF; cursor: pointer;
+    padding: 1rem 1rem; font: 500 0.66rem "DM Sans", system-ui, sans-serif;
+    letter-spacing: 0.24em; text-transform: uppercase; transition: background 0.2s;
+  }
+  .pl-form button:hover { background: #2A2A2A; }
+  .pl-skip {
+    align-self: flex-start; margin-top: 1.25rem; padding: 0 0 2px;
+    background: none; border: 0; border-bottom: 1px solid rgba(11,11,11,0.25);
+    color: #6E6A63; cursor: pointer; font: 400 0.7rem "DM Sans", system-ui, sans-serif;
+    letter-spacing: 0.06em; transition: color 0.2s, border-color 0.2s;
+  }
+  .pl-skip:hover { color: #0B0B0B; border-color: #0B0B0B; }
+  .pl-done .pl-title { margin-bottom: 0.9rem; }
+  .pl-done .pl-copy { margin-bottom: 1.9rem; }
+  .pl-continue {
+    align-self: flex-start; border: 1px solid #0B0B0B; border-radius: 0;
+    background: #0B0B0B; color: #FFFFFF; cursor: pointer;
+    padding: 0.95rem 1.9rem; font: 500 0.66rem "DM Sans", system-ui, sans-serif;
+    letter-spacing: 0.24em; text-transform: uppercase;
+  }
+  body.pl-open { overflow: hidden; }
+  @media (max-width: 640px) {
+    .pl { padding: 1rem; }
+    .pl-card { grid-template-columns: 1fr; width: min(100%, 360px); }
+    .pl-media { min-height: 0; height: 150px; }
+    .pl-media img.pl-sky { object-position: 50% 42%; }
+    .pl-star { left: 1.25rem; bottom: 1.1rem; width: 22px; }
+    .pl-media-cap { right: 1.2rem; bottom: 1.2rem; font-size: 0.56rem; }
+    .pl-body { padding: 2.1rem 1.5rem 1.9rem; }
+    .pl-close {
+      top: 0.6rem; right: 0.6rem; color: #FFFFFF; opacity: 0.95;
+      width: 2.1rem; height: 2.1rem; background: rgba(11,11,11,0.25);
+    }
+    .pl-kicker { margin-bottom: 0.8rem; }
+    .pl-title { font-size: 1.3rem; letter-spacing: 0.18em; margin-bottom: 0.75rem; }
+    .pl-copy { font-size: 0.86rem; margin-bottom: 1.5rem; }
+    .pl-skip { margin-top: 1.1rem; }
+  }
+</style>
 </head>
 <body>
   <header class="nav">
@@ -1981,6 +2406,7 @@
             <span class="drop-item drop-item-soon" role="menuitem" aria-disabled="true" data-drop="003" tabindex="-1"><span>003</span><span class="drop-soon">Soon</span></span>
           </div>
         </div>
+        <button class="nav-bag nav-account" type="button" id="account-btn" aria-haspopup="dialog" aria-controls="account-drawer" aria-expanded="false">Account</button>
         <button class="nav-bag" type="button" id="bag-btn" aria-label="Open bag">
           Bag
           <span class="bag-count" id="bag-count" hidden>0</span>
@@ -2230,6 +2656,7 @@
             <a class="ig" href="https://www.tiktok.com/@aftertheshow.shop" target="_blank" rel="noopener">TikTok @aftertheshow.shop</a>
             <a href="#shop">Effect Tees</a>
             <a href="#about">About</a>
+            <a href="help.html">Help</a>
             <a href="privacy.html">Privacy</a>
             <a href="shipping.html">Shipping</a>
             <a href="returns.html">Returns</a>
@@ -2275,6 +2702,112 @@
         <button type="button" class="btn btn-primary" id="add-to-bag">Add to bag</button>
       </div>
     </div>
+  </div>
+
+  <div class="drawer" id="account-drawer" hidden>
+    <div class="drawer-backdrop" data-close-account></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <div class="drawer-head">
+        <h2 id="account-title">Account</h2>
+        <button class="drawer-close" type="button" data-close-account aria-label="Close">×</button>
+      </div>
+      <div class="drawer-body account-body">
+        <div class="acct-tabs" id="acct-tabs" role="tablist" aria-label="Account">
+          <button class="acct-tab" type="button" role="tab" id="acct-tab-signin" data-acct-tab="signin" aria-selected="true" aria-controls="acct-view-signin">Sign In</button>
+          <button class="acct-tab" type="button" role="tab" id="acct-tab-signup" data-acct-tab="signup" aria-selected="false" aria-controls="acct-view-signup">Create Account</button>
+        </div>
+
+        <section class="acct-view" id="acct-view-signin" role="tabpanel" aria-labelledby="acct-tab-signin">
+          <p class="acct-lead">Access saved details, drop alerts, and order history.</p>
+          <form class="acct-form" id="acct-signin-form" novalidate>
+            <div class="acct-field">
+              <label for="acct-si-email">Email</label>
+              <div class="acct-input"><input id="acct-si-email" type="email" name="email" autocomplete="email" /></div>
+            </div>
+            <div class="acct-field">
+              <label for="acct-si-pass">Password</label>
+              <div class="acct-input">
+                <input id="acct-si-pass" class="has-toggle" type="password" name="password" autocomplete="current-password" />
+                <button class="acct-toggle" type="button" data-toggle-pass="acct-si-pass" aria-pressed="false">Show</button>
+              </div>
+            </div>
+            <div class="acct-forgot-row">
+              <button class="acct-text-btn" type="button" id="acct-forgot">Forgot password?</button>
+            </div>
+            <button class="acct-primary" type="submit">Sign In</button>
+          </form>
+          <p class="acct-switch">New here?<button type="button" data-acct-tab="signup">Create an account</button></p>
+        </section>
+
+        <section class="acct-view" id="acct-view-signup" role="tabpanel" aria-labelledby="acct-tab-signup" hidden>
+          <p class="acct-lead">Early access to upcoming drops and faster checkout.</p>
+          <form class="acct-form" id="acct-signup-form" novalidate>
+            <div class="acct-row">
+              <div class="acct-field">
+                <label for="acct-su-first">First name</label>
+                <div class="acct-input"><input id="acct-su-first" type="text" name="first" autocomplete="given-name" /></div>
+              </div>
+              <div class="acct-field">
+                <label for="acct-su-last">Last name</label>
+                <div class="acct-input"><input id="acct-su-last" type="text" name="last" autocomplete="family-name" /></div>
+              </div>
+            </div>
+            <div class="acct-field">
+              <label for="acct-su-email">Email</label>
+              <div class="acct-input"><input id="acct-su-email" type="email" name="email" autocomplete="email" /></div>
+            </div>
+            <div class="acct-field">
+              <label for="acct-su-pass">Password</label>
+              <div class="acct-input">
+                <input id="acct-su-pass" class="has-toggle" type="password" name="password" autocomplete="new-password" minlength="8" />
+                <button class="acct-toggle" type="button" data-toggle-pass="acct-su-pass" aria-pressed="false">Show</button>
+              </div>
+              <span class="acct-hint">Minimum 8 characters</span>
+            </div>
+            <button class="acct-primary" type="submit">Create Account</button>
+          </form>
+          <p class="acct-legal">By creating an account you agree to our <a href="privacy.html">Privacy</a> policy.</p>
+          <p class="acct-switch">Already have an account?<button type="button" data-acct-tab="signin">Sign in</button></p>
+        </section>
+
+        <section class="acct-view" id="acct-view-reset" hidden>
+          <p class="acct-kicker">Reset password</p>
+          <p class="acct-lead">Enter your email and we will send a reset link.</p>
+          <form class="acct-form" id="acct-reset-form" novalidate>
+            <div class="acct-field">
+              <label for="acct-rs-email">Email</label>
+              <div class="acct-input"><input id="acct-rs-email" type="email" name="email" autocomplete="email" /></div>
+            </div>
+            <button class="acct-primary" type="submit">Send Reset Link</button>
+          </form>
+          <p class="acct-note" id="acct-reset-note" hidden>If an account exists for that email, a reset link is on its way.</p>
+          <button class="acct-text-btn acct-back" type="button" data-acct-tab="signin">Back to sign in</button>
+        </section>
+
+        <section class="acct-view acct-profile" id="acct-view-profile" hidden style="padding-top:0">
+          <div class="acct-member">
+            <p class="acct-member-label">Member</p>
+            <p class="acct-member-name" id="acct-member-name">Heb Leb</p>
+            <p class="acct-member-email" id="acct-member-email">heb@aftertheshow.shop</p>
+          </div>
+          <div class="acct-section">
+            <div class="acct-section-head"><h3>Orders</h3><span class="acct-section-index">01</span></div>
+            <div class="acct-line"><span>No orders yet.</span><button class="acct-action" type="button" data-acct-shop>Shop Drop 001</button></div>
+          </div>
+          <div class="acct-section">
+            <div class="acct-section-head"><h3>Drops</h3><span class="acct-section-index">02</span></div>
+            <div class="acct-line"><strong>Drop 001</strong><span class="acct-tag">Waitlist active</span></div>
+          </div>
+          <div class="acct-section">
+            <div class="acct-section-head"><h3>Saved Details</h3><span class="acct-section-index">03</span></div>
+            <div class="acct-line"><span>No shipping address saved.</span><button class="acct-action" type="button">Add shipping address</button></div>
+          </div>
+          <div class="acct-foot-signout">
+            <button class="acct-outline" type="button" id="acct-signout">Sign Out</button>
+          </div>
+        </section>
+      </div>
+    </aside>
   </div>
 
   <div class="drawer" id="cart-drawer" hidden>
@@ -2427,14 +2960,32 @@
         document.body.classList.add("viewer-open");
       }
 
+      function overlayBusy() {
+        var account = document.getElementById("account-drawer");
+        var pl = document.getElementById("pl");
+        return (
+          viewer.classList.contains("open") ||
+          drawer.classList.contains("open") ||
+          checkout.classList.contains("open") ||
+          (account && account.classList.contains("open")) ||
+          (pl && pl.classList.contains("open"))
+        );
+      }
+
       function unlockScroll() {
-        if (
-          !viewer.classList.contains("open") &&
-          !drawer.classList.contains("open") &&
-          !checkout.classList.contains("open")
-        ) {
+        if (!overlayBusy()) {
           document.body.classList.remove("viewer-open");
+          document.body.classList.remove("pl-open");
+          document.body.classList.remove("account-open");
         }
+      }
+
+      function closeOtherOverlays(keep) {
+        if (keep !== "cart" && drawer.classList.contains("open")) closeCart();
+        if (keep !== "viewer" && viewer.classList.contains("open")) closeViewer();
+        if (keep !== "checkout" && checkout.classList.contains("open")) closeCheckout();
+        if (keep !== "account" && window.ATSAccount) window.ATSAccount.close();
+        if (keep !== "newsletter" && window.ATSNewsletter) window.ATSNewsletter.close(false);
       }
 
       function money(n) {
@@ -2505,6 +3056,7 @@
       }
 
       function openCart() {
+        closeOtherOverlays("cart");
         renderCart();
         drawer.hidden = false;
         drawer.classList.add("open");
@@ -2619,6 +3171,7 @@
         descEl.textContent = card.dataset.desc;
         priceEl.textContent = card.dataset.price;
         setSize("M");
+        closeOtherOverlays("viewer");
         viewer.hidden = false;
         viewer.classList.add("open");
         lockScroll();
@@ -2721,7 +3274,11 @@
 
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
-          if (checkout.classList.contains("open")) closeCheckout();
+          var pl = document.getElementById("pl");
+          var account = document.getElementById("account-drawer");
+          if (pl && pl.classList.contains("open") && window.ATSNewsletter) window.ATSNewsletter.close(true);
+          else if (checkout.classList.contains("open")) closeCheckout();
+          else if (account && account.classList.contains("open") && window.ATSAccount) window.ATSAccount.close();
           else if (drawer.classList.contains("open")) closeCart();
           else if (viewer.classList.contains("open")) closeViewer();
           return;
@@ -2868,6 +3425,257 @@
         if (isOpen() && e.relatedTarget && !wrap.contains(e.relatedTarget)) close(false);
       });
     })();
+  </script>
+  <div class="pl" id="pl" hidden>
+    <div class="pl-scrim" data-close-pl></div>
+    <div class="pl-card" role="dialog" aria-modal="true" aria-labelledby="pl-title">
+      <div class="pl-media" aria-hidden="true">
+        <img class="pl-sky" src="city/hero-dtla-drone-poster.jpg" alt="" />
+        <img class="pl-star" src="ats-star-white.png" alt="" />
+        <span class="pl-media-cap">Drop 001</span>
+      </div>
+      <button class="pl-close" type="button" data-close-pl aria-label="Close">&times;</button>
+      <div class="pl-body" id="pl-offer">
+        <p class="pl-kicker">Private List</p>
+        <h2 class="pl-title" id="pl-title">First Access</h2>
+        <p class="pl-copy">Early access to Drop 001, private releases, and archive restocks. No spam.</p>
+        <form class="pl-form" id="pl-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe493QerQPuWLMnXTOzYaOZsaiEup3uGCbMOrkkXJkcDmTV1w/formResponse" method="POST" target="signup-sink">
+          <input type="email" name="entry.1651860701" placeholder="Email address" required autocomplete="email" aria-label="Email address" />
+          <button type="submit">Join the List</button>
+        </form>
+        <button type="button" class="pl-skip" data-close-pl>No thanks</button>
+      </div>
+      <div class="pl-body pl-done" id="pl-done" hidden>
+        <p class="pl-kicker">Private List</p>
+        <h2 class="pl-title" id="pl-done-title">You&rsquo;re on the list</h2>
+        <p class="pl-copy">We&rsquo;ll reach out before the next drop opens.</p>
+        <button type="button" class="pl-continue" data-close-pl>Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var KEY = "ats-welcome";
+      var pl = document.getElementById("pl");
+      var offer = document.getElementById("pl-offer");
+      var done = document.getElementById("pl-done");
+      var form = document.getElementById("pl-form");
+      if (!pl || !form) return;
+      var params = new URLSearchParams(location.search);
+      function seen() { try { return !!localStorage.getItem(KEY); } catch (e) { return true; } }
+      function remember() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+      function otherOverlayOpen() {
+        var viewer = document.getElementById("viewer");
+        var cart = document.getElementById("cart-drawer");
+        var account = document.getElementById("account-drawer");
+        var checkout = document.getElementById("checkout");
+        return !!(
+          (viewer && viewer.classList.contains("open")) ||
+          (cart && cart.classList.contains("open")) ||
+          (account && account.classList.contains("open")) ||
+          (checkout && checkout.classList.contains("open"))
+        );
+      }
+      function restoreScroll() {
+        if (!otherOverlayOpen() && !pl.classList.contains("open")) {
+          document.body.classList.remove("pl-open");
+          document.body.classList.remove("viewer-open");
+          document.body.classList.remove("account-open");
+        }
+      }
+      function openPl() {
+        if (otherOverlayOpen()) return;
+        pl.hidden = false; pl.classList.add("open");
+        document.body.classList.add("pl-open");
+      }
+      function closePl(persist) {
+        if (!pl.classList.contains("open") && pl.hidden) {
+          document.body.classList.remove("pl-open");
+          return;
+        }
+        if (persist !== false) remember();
+        pl.classList.remove("open"); pl.hidden = true;
+        document.body.classList.remove("pl-open");
+        restoreScroll();
+      }
+      function showDone() { offer.hidden = true; done.hidden = false; }
+      pl.querySelectorAll("[data-close-pl]").forEach(function (el) { el.addEventListener("click", function () { closePl(true); }); });
+      form.addEventListener("submit", function () { remember(); showDone(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && pl.classList.contains("open")) closePl(true);
+      });
+      window.ATSNewsletter = { open: openPl, close: closePl, isOpen: function () { return pl.classList.contains("open"); } };
+      /* Preview states: ?pl=open forces the modal, ?pl=done shows the confirmation */
+      var force = params.get("pl");
+      if (force === "done") { openPl(); showDone(); }
+      else if (force === "open") { openPl(); }
+      else if (!seen()) {
+        setTimeout(function () {
+          if (otherOverlayOpen()) return;
+          openPl();
+        }, 1800);
+      }
+    })();
+  </script>
+
+  <script>
+  (function () {
+    var KEY = "ats-account-preview";
+    var ad = document.getElementById("account-drawer");
+    var btn = document.getElementById("account-btn");
+    var cart = document.getElementById("cart-drawer");
+    var tabs = document.getElementById("acct-tabs");
+    var views = {
+      signin: document.getElementById("acct-view-signin"),
+      signup: document.getElementById("acct-view-signup"),
+      reset: document.getElementById("acct-view-reset"),
+      profile: document.getElementById("acct-view-profile")
+    };
+    var current = "signin";
+    if (!ad || !btn) return;
+
+    function session() {
+      try { return JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { return null; }
+    }
+    function setSession(s) {
+      try { if (s) sessionStorage.setItem(KEY, JSON.stringify(s)); else sessionStorage.removeItem(KEY); } catch (e) {}
+    }
+    function overlayBusy() {
+      var viewer = document.getElementById("viewer");
+      var checkout = document.getElementById("checkout");
+      var pl = document.getElementById("pl");
+      return (
+        (cart && cart.classList.contains("open")) ||
+        (viewer && viewer.classList.contains("open")) ||
+        (checkout && checkout.classList.contains("open")) ||
+        (pl && pl.classList.contains("open")) ||
+        ad.classList.contains("open")
+      );
+    }
+    function restoreScroll() {
+      if (!overlayBusy()) {
+        document.body.classList.remove("viewer-open");
+        document.body.classList.remove("pl-open");
+        document.body.classList.remove("account-open");
+      }
+    }
+    function closeOthers() {
+      var viewer = document.getElementById("viewer");
+      var checkout = document.getElementById("checkout");
+      if (cart && cart.classList.contains("open")) {
+        cart.classList.remove("open");
+        cart.hidden = true;
+      }
+      if (viewer && viewer.classList.contains("open")) {
+        viewer.classList.remove("open");
+        viewer.hidden = true;
+      }
+      if (checkout && checkout.classList.contains("open")) {
+        checkout.classList.remove("open");
+        checkout.hidden = true;
+      }
+      if (window.ATSNewsletter) window.ATSNewsletter.close(false);
+    }
+    function show(view) {
+      var s = session();
+      if (s && view !== "profile") view = "profile";
+      if (!s && view === "profile") view = "signin";
+      current = view;
+      Object.keys(views).forEach(function (k) { views[k].hidden = k !== view; });
+      var signedIn = view === "profile";
+      tabs.hidden = signedIn;
+      var tabKey = view === "signup" ? "signup" : "signin";
+      tabs.querySelectorAll(".acct-tab").forEach(function (t) {
+        t.setAttribute("aria-selected", t.getAttribute("data-acct-tab") === tabKey ? "true" : "false");
+      });
+      if (signedIn && s) {
+        document.getElementById("acct-member-name").textContent = s.name || "Heb Leb";
+        document.getElementById("acct-member-email").textContent = s.email || "heb@aftertheshow.shop";
+      }
+      btn.textContent = signedIn ? "Account" : "Account";
+      ad.querySelector(".account-body").scrollTop = 0;
+    }
+    function openAccount(view) {
+      closeOthers();
+      ad.hidden = false;
+      ad.classList.add("open");
+      document.body.classList.add("account-open");
+      document.body.style.setProperty("--nav-h", document.querySelector(".nav").getBoundingClientRect().height + "px");
+      document.body.classList.add("viewer-open");
+      show(view || (session() ? "profile" : current === "profile" ? "signin" : current));
+      btn.setAttribute("aria-expanded", "true");
+      setTimeout(function () { ad.querySelector(".drawer-close").focus({ preventScroll: true }); }, 0);
+    }
+    function closeAccount() {
+      if (!ad.classList.contains("open")) return;
+      ad.classList.remove("open");
+      ad.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("account-open");
+      restoreScroll();
+      btn.focus({ preventScroll: true });
+    }
+
+    btn.addEventListener("click", function () { openAccount(); });
+    ad.querySelectorAll("[data-close-account]").forEach(function (el) { el.addEventListener("click", closeAccount); });
+    ad.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-acct-tab]");
+      if (t) { show(t.getAttribute("data-acct-tab")); return; }
+      var tg = e.target.closest("[data-toggle-pass]");
+      if (tg) {
+        var inp = document.getElementById(tg.getAttribute("data-toggle-pass"));
+        var reveal = inp.type === "password";
+        inp.type = reveal ? "text" : "password";
+        tg.textContent = reveal ? "Hide" : "Show";
+        tg.setAttribute("aria-pressed", reveal ? "true" : "false");
+        return;
+      }
+      if (e.target.closest("[data-acct-shop]")) {
+        closeAccount();
+        var shop = document.getElementById("shop");
+        if (shop) shop.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    document.getElementById("acct-forgot").addEventListener("click", function () {
+      document.getElementById("acct-reset-note").hidden = true;
+      show("reset");
+    });
+    document.getElementById("acct-signin-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      setSession({ name: "Heb Leb", email: "heb@aftertheshow.shop" });
+      show("profile");
+    });
+    document.getElementById("acct-signup-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = document.getElementById("acct-su-first").value.trim();
+      var l = document.getElementById("acct-su-last").value.trim();
+      var em = document.getElementById("acct-su-email").value.trim();
+      var name = (f || l) ? (f + " " + l).trim() : "Heb Leb";
+      setSession({ name: name, email: em || "heb@aftertheshow.shop" });
+      show("profile");
+    });
+    document.getElementById("acct-reset-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("acct-reset-note").hidden = false;
+    });
+    document.getElementById("acct-signout").addEventListener("click", function () {
+      setSession(null);
+      show("signin");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && ad.classList.contains("open")) closeAccount();
+    });
+
+    var params = new URLSearchParams(location.search);
+    var want = params.get("account");
+    if (want) {
+      if (want === "profile") setSession(session() || { name: "Heb Leb", email: "heb@aftertheshow.shop" });
+      else if (want !== "keep") setSession(null);
+      openAccount(want === "keep" ? undefined : want);
+    }
+    window.ATSAccount = { open: openAccount, close: closeAccount, show: show };
+  })();
   </script>
 </body>
 </html>
