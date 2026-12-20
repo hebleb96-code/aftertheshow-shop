@@ -1,14 +1,14 @@
 :root {
-  --bg: #0a0a0b;
-  --bg-elevated: #121214;
-  --bg-card: #161618;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --text: #f2efe8;
-  --muted: #8a8680;
-  --dim: #5c5954;
-  --accent: #c4a882;
-  --accent-soft: rgba(196, 168, 130, 0.15);
+  --bg: #FFFFFF;
+  --bg-elevated: #F5F4F0;
+  --bg-card: #FFFFFF;
+  --border: rgba(11, 11, 11, 0.10);
+  --border-strong: rgba(11, 11, 11, 0.22);
+  --text: #0B0B0B;
+  --muted: #6B6862;
+  --dim: #8A8781;
+  --accent: #0B0B0B;
+  --accent-soft: rgba(11, 11, 11, 0.04);
   --radius: 2px;
   --max: 1120px;
   --font-sans: "DM Sans", system-ui, sans-serif;
@@ -42,7 +42,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 9999;
-  opacity: 0.035;
+  opacity: 0.02;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -56,7 +56,7 @@ body::before {
   top: 0;
   z-index: 100;
   backdrop-filter: blur(16px);
-  background: rgba(10, 10, 11, 0.72);
+  background: #FFFFFF;
   border-bottom: 1px solid var(--border);
 }
 
@@ -113,7 +113,7 @@ main { flex: 1; }
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #6B6862;
   margin-bottom: 0.85rem;
 }
 
@@ -185,7 +185,7 @@ main { flex: 1; }
 .footer {
   border-top: 1px solid var(--border);
   padding: 3.5rem 0 2rem;
-  background: #070708;
+  background: #FFFFFF;
 }
 
 .footer-top {
@@ -261,7 +261,7 @@ main { flex: 1; }
   transition: color 0.2s;
 }
 
-.ig:hover { color: var(--accent); }
+.ig:hover { color: #0B0B0B; }
 
 @media (max-width: 640px) {
   .wrap { width: min(100% - 1.5rem, var(--max)); }
@@ -269,3 +269,8 @@ main { flex: 1; }
   .nav-inner { height: 4.45rem; }
   .logo img { height: 3.2rem; }
 }
+
+.nav { background: #FFFFFF; backdrop-filter: none; }
+.nav-cta { border-color: rgba(11,11,11,0.28); color: #0B0B0B; }
+.policy a { color: #0B0B0B; }
+.footer a[href^="mailto"] { color: #0B0B0B; }

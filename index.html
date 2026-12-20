@@ -10,28 +10,30 @@
     gtag('js', new Date());
     gtag('config', 'G-EFZYL7ZCVF');
   </script>
-  <link rel="icon" href="ats-logo.png?v=3" />
-  <title>After the Show — Men's Streetwear</title>
+  <link rel="icon" href="ats-logo-dark.png?v=light1" />
+  <title>After the Show</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0a0a0b;
-      --bg-elevated: #121214;
-      --bg-card: #161618;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f2efe8;
-      --muted: #8a8680;
-      --dim: #5c5954;
-      --accent: #c4a882;
-      --accent-soft: rgba(196, 168, 130, 0.15);
+      --bg: #FFFFFF;
+      --bg-elevated: #F5F4F0;
+      --bg-card: #FFFFFF;
+      --border: rgba(11, 11, 11, 0.10);
+      --border-strong: rgba(11, 11, 11, 0.22);
+      --text: #0B0B0B;
+      --muted: #6B6862;
+      --dim: #8A8781;
+      --accent: #0B0B0B;
+      --accent-soft: rgba(11, 11, 11, 0.04);
       --danger: #b85c4a;
       --radius: 2px;
       --max: 1120px;
       --font-sans: "DM Sans", system-ui, sans-serif;
       --font-display: "DM Sans", system-ui, sans-serif;
+      --studio: #F4F3EF;
+      --stone: #F5F4F0;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -60,7 +62,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 9999;
-      opacity: 0.035;
+      opacity: 0.02;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -75,7 +77,7 @@
       top: 0;
       z-index: 100;
       backdrop-filter: blur(16px);
-      background: rgba(10, 10, 11, 0.72);
+      background: #FFFFFF;
       border-bottom: 1px solid var(--border);
     }
 
@@ -135,7 +137,7 @@
       inset: 0;
       overflow: hidden;
       z-index: 0;
-      background: #080809;
+      background: #050505;
     }
 
     .hero-bg .hero-still,
@@ -171,7 +173,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(8,8,9,0.42) 0%, rgba(8,8,9,0.22) 38%, rgba(8,8,9,0.78) 100%);
+      background: linear-gradient(180deg, rgba(5,5,5,0.28) 0%, rgba(5,5,5,0.08) 40%, rgba(5,5,5,0.52) 100%);
     }
 
     .hero-bg::after {
@@ -180,15 +182,7 @@
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      background:
-        linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.02) 50%, transparent 60%),
-        repeating-linear-gradient(
-          -12deg,
-          transparent,
-          transparent 80px,
-          rgba(255,255,255,0.012) 80px,
-          rgba(255,255,255,0.012) 81px
-        );
+      background: none;
     }
 
     @keyframes hero-kenburns {
@@ -279,7 +273,7 @@
     }
 
     .btn-primary:hover {
-      background: #fff;
+      background: #2a2a2a;
     }
 
     .btn-ghost {
@@ -289,7 +283,7 @@
 
     .btn-ghost:hover {
       border-color: var(--text);
-      background: rgba(255,255,255,0.04);
+      background: rgba(11,11,11,0.04);
     }
 
     .hero-meta {
@@ -328,7 +322,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: #6B6862;
       margin-bottom: 0.65rem;
     }
 
@@ -350,8 +344,9 @@
 
     /* Shop grid */
     .shop {
-      background: linear-gradient(180deg, var(--bg) 0%, #0d0d0f 100%);
-      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+      border-top: none;
+      padding-top: 4.5rem;
       scroll-margin-top: 4.75rem;
     }
 
@@ -387,12 +382,13 @@
 
     .card-visual img.product {
       position: absolute;
-      inset: 0.7rem;
-      width: calc(100% - 1.4rem);
-      height: calc(100% - 1.4rem);
+      inset: 1.6rem;
+      width: calc(100% - 3.2rem);
+      height: calc(100% - 3.2rem);
       object-fit: contain;
       object-position: center;
       transition: transform 0.45s ease;
+      filter: drop-shadow(0 14px 18px rgba(11,11,11,0.10));
     }
 
     .card:hover .card-visual img.product {
@@ -596,21 +592,20 @@
 
     .badge {
       position: absolute;
-      top: 0.75rem;
-      left: 0.75rem;
+      top: 0.9rem;
+      left: 1rem;
       z-index: 2;
-      font-size: 0.62rem;
-      letter-spacing: 0.12em;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      padding: 0.35rem 0.55rem;
-      background: rgba(0,0,0,0.55);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      color: var(--text);
+      padding: 0;
+      background: transparent;
+      border: none;
+      color: #6B6862;
     }
 
     .badge.sold { color: #e8a090; border-color: rgba(184, 92, 74, 0.4); }
-    .badge.soon { color: var(--accent); border-color: rgba(196, 168, 130, 0.35); }
+    .badge.soon { color: #6B6862; border: none; }
     .badge.live { color: #a8c4a0; border-color: rgba(120, 160, 110, 0.35); }
 
     .card-body {
@@ -740,6 +735,7 @@
       border-top: 1px solid var(--border);
       padding: 4.5rem 0;
       position: relative;
+      background: #F5F4F0;
     }
 
     .about-inner {
@@ -768,7 +764,7 @@
       font-weight: 500;
       line-height: 1.45;
       letter-spacing: 0.04em;
-      color: #e8e4dc;
+      color: #0B0B0B;
     }
 
     .about blockquote em {
@@ -791,7 +787,7 @@
     .footer {
       border-top: 1px solid var(--border);
       padding: 3.5rem 0 2rem;
-      background: #070708;
+      background: #FFFFFF;
     }
 
     .footer-top {
@@ -851,7 +847,7 @@
       transition: background 0.2s;
     }
 
-    .signup button:hover { background: #fff; }
+    .signup button:hover { background: #2a2a2a; }
 
     .signup-note {
       font-size: 0.65rem;
@@ -921,7 +917,7 @@
     /* Mobile nav */
     @media (max-width: 640px) {
       .wrap { width: min(100% - 1.5rem, var(--max)); }
-      .hero { padding: 4.5rem 0 3rem; min-height: 70vh; }
+      .hero { padding: 0.85rem 0.75rem 0; min-height: 0; }
       section { padding: 3.5rem 0; }
       .grid { gap: 0.85rem; }
       .card-body { padding: 0.9rem; }
@@ -938,20 +934,11 @@
     }
 
     .card-visual {
-      background: #141416;
+      background: #F4F3EF;
     }
 
     .ph {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--dim);
-      font-size: 0.62rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, #18181a 0%, #121214 100%);
+      display: none;
     }
 
 
@@ -971,7 +958,7 @@
     .viewer-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(6, 6, 7, 0.84);
+      background: rgba(11, 11, 11, 0.28);
       backdrop-filter: blur(14px);
     }
 
@@ -996,7 +983,7 @@
     .viewer-stage {
       position: relative;
       aspect-ratio: 1 / 1;
-      background: #0a0a0b;
+      background: #F4F3EF;
       border-bottom: 1px solid var(--border);
       min-height: 280px;
     }
@@ -1037,7 +1024,7 @@
       width: 2.35rem;
       height: 2.35rem;
       border: 1px solid var(--border-strong);
-      background: rgba(0,0,0,0.5);
+      background: rgba(255,255,255,0.88);
       backdrop-filter: blur(8px);
       cursor: pointer;
       color: var(--text);
@@ -1048,7 +1035,7 @@
 
     .viewer-nav button:hover {
       border-color: var(--text);
-      background: rgba(0,0,0,0.7);
+      background: #FFFFFF;
     }
 
     .viewer-side {
@@ -1060,7 +1047,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding: 0.35rem 0.55rem;
-      background: rgba(0,0,0,0.55);
+      background: rgba(255,255,255,0.88);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       color: var(--text);
@@ -1128,7 +1115,7 @@
       width: 2.2rem;
       height: 2.2rem;
       border: 1px solid var(--border-strong);
-      background: rgba(0,0,0,0.45);
+      background: rgba(255,255,255,0.92);
       cursor: pointer;
       color: var(--text);
       font-size: 1.15rem;
@@ -1138,7 +1125,7 @@
 
     .viewer-close:hover {
       border-color: var(--text);
-      background: rgba(0,0,0,0.7);
+      background: #FFFFFF;
     }
 
     body.viewer-open { overflow: hidden; }
@@ -1240,7 +1227,7 @@
     .drawer-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(6, 6, 7, 0.84);
+      background: rgba(11, 11, 11, 0.28);
       backdrop-filter: blur(14px);
     }
 
@@ -1277,7 +1264,7 @@
       width: 2.2rem;
       height: 2.2rem;
       border: 1px solid var(--border-strong);
-      background: rgba(0,0,0,0.45);
+      background: rgba(255,255,255,0.92);
       cursor: pointer;
       color: var(--text);
       font-size: 1.15rem;
@@ -1287,7 +1274,7 @@
 
     .drawer-close:hover {
       border-color: var(--text);
-      background: rgba(0,0,0,0.7);
+      background: #FFFFFF;
     }
 
     .drawer-body {
@@ -1315,7 +1302,7 @@
       width: 72px;
       height: 72px;
       object-fit: contain;
-      background: #0a0a0b;
+      background: #F4F3EF;
       border: 1px solid var(--border);
     }
 
@@ -1355,7 +1342,7 @@
       color: var(--text);
     }
 
-    .qty button:hover { background: rgba(255,255,255,0.04); }
+    .qty button:hover { background: rgba(11,11,11,0.04); }
 
     .qty span {
       min-width: 1.5rem;
@@ -1417,7 +1404,7 @@
     .checkout-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(6, 6, 7, 0.84);
+      background: rgba(11, 11, 11, 0.28);
       backdrop-filter: blur(14px);
     }
 
@@ -1542,7 +1529,7 @@
       width: 2.2rem;
       height: 2.2rem;
       border: 1px solid var(--border-strong);
-      background: rgba(0,0,0,0.45);
+      background: rgba(255,255,255,0.92);
       cursor: pointer;
       color: var(--text);
       font-size: 1.15rem;
@@ -1552,7 +1539,7 @@
 
     .checkout-close:hover {
       border-color: var(--text);
-      background: rgba(0,0,0,0.7);
+      background: #FFFFFF;
     }
 
     /* Welcome offer */
@@ -1571,7 +1558,7 @@
     .welcome-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(6, 6, 7, 0.84);
+      background: rgba(11, 11, 11, 0.28);
       backdrop-filter: blur(14px);
     }
 
@@ -1651,7 +1638,7 @@
       transition: background 0.2s;
     }
 
-    .welcome-form button:hover { background: #fff; }
+    .welcome-form button:hover { background: #2a2a2a; }
 
     .welcome-skip {
       font-size: 0.72rem;
@@ -1670,7 +1657,7 @@
       width: 2.2rem;
       height: 2.2rem;
       border: 1px solid var(--border-strong);
-      background: rgba(0,0,0,0.45);
+      background: rgba(255,255,255,0.92);
       cursor: pointer;
       color: var(--text);
       font-size: 1.15rem;
@@ -1680,7 +1667,7 @@
 
     .welcome-close:hover {
       border-color: var(--text);
-      background: rgba(0,0,0,0.7);
+      background: #FFFFFF;
     }
 
     .welcome-code {
@@ -1720,7 +1707,7 @@
     .nav-drop-btn[aria-expanded="true"]:hover {
       background: transparent;
       color: var(--text);
-      border-color: rgba(242, 239, 233, 0.4);
+      border-color: rgba(11, 11, 11, 0.5);
     }
     .nav-drop-chevron {
       width: 7px;
@@ -1737,9 +1724,9 @@
       right: 0;
       min-width: 11.5rem;
       padding: 0.3rem 0;
-      background: #0a0a0a;
-      border: 1px solid rgba(242, 239, 233, 0.16);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      background: #FFFFFF;
+      border: 1px solid rgba(11, 11, 11, 0.14);
+      box-shadow: 0 18px 40px rgba(11, 11, 11, 0.08);
       z-index: 120;
       opacity: 0;
       visibility: hidden;
@@ -1775,20 +1762,20 @@
       cursor: pointer;
       transition: background 0.2s, color 0.2s;
     }
-    .drop-item + .drop-item { border-top: 1px solid rgba(242, 239, 233, 0.07); }
+    .drop-item + .drop-item { border-top: 1px solid rgba(11, 11, 11, 0.08); }
     .drop-item-live:hover,
     .drop-item-live:focus-visible {
-      background: rgba(242, 239, 233, 0.06);
+      background: rgba(11, 11, 11, 0.04);
       outline: none;
     }
     .drop-item-soon {
-      color: rgba(242, 239, 233, 0.32);
+      color: rgba(11, 11, 11, 0.34);
       cursor: default;
     }
     .drop-soon {
       font-size: 0.52rem;
       letter-spacing: 0.2em;
-      color: rgba(242, 239, 233, 0.28);
+      color: rgba(11, 11, 11, 0.34);
     }
     @media (max-width: 640px) {
       .nav-drop-menu { min-width: 10.5rem; }
@@ -1876,12 +1863,100 @@
     @media (max-width: 640px) {
       .hero h1.hero-wordmark { width: min(330px, 84vw); margin-bottom: 1.6rem; }
     }
+
+    /* ===== Variation B: gallery-white framed B&W skyline ===== */
+    .welcome, #welcome { display: none !important; }
+    .nav { background: #FFFFFF; backdrop-filter: none; }
+    .nav-cta, .nav-bag { border-color: rgba(11,11,11,0.28); color: #0B0B0B; }
+    .hero-bg .hero-still,
+    .hero-bg .hero-video {
+      filter: grayscale(100%) contrast(1.06);
+    }
+    .hero {
+      min-height: 0;
+      height: auto;
+      display: block;
+      padding: 2.75rem 3.5rem 0;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .hero-bg {
+      inset: 2.75rem 3.5rem 0;
+    }
+    .hero .wrap {
+      height: clamp(520px, 64vh, 680px);
+      justify-content: center;
+    }
+    .hero-wordmark img {
+      filter: drop-shadow(0 2px 18px rgba(0,0,0,0.55));
+    }
+    .hero-time {
+      color: #F2EFE9;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.55);
+    }
+    .hero .hero-actions .btn-primary {
+      color: #F2EFE9;
+      border: 1px solid rgba(242,239,233,0.62);
+      background: transparent;
+    }
+    .hero .hero-actions .btn-primary:hover {
+      background: rgba(242,239,233,0.12);
+      color: #FFFFFF;
+    }
+    .hero-meta {
+      left: calc(3.5rem + 1.75rem);
+      bottom: 2.15rem;
+      color: rgba(242,239,233,0.72);
+      text-shadow: 0 1px 10px rgba(0,0,0,0.6);
+    }
+    .hero-meta strong { color: rgba(242,239,233,0.96); }
+    .card { background: #FFFFFF; }
+    .card:hover { border-color: rgba(11,11,11,0.32); }
+    .card-visual { border-bottom: 1px solid rgba(11,11,11,0.08); }
+    .viewer-stage img {
+      filter: drop-shadow(0 14px 18px rgba(11,11,11,0.10));
+    }
+    .viewer-nav button,
+    .viewer-close,
+    .drawer-close,
+    .checkout-close,
+    .welcome-close {
+      color: #0B0B0B;
+    }
+    .viewer-side {
+      background: transparent;
+      border: none;
+      color: #6B6862;
+      padding: 0;
+    }
+    .about-label { color: #6B6862; }
+    .about blockquote em { color: #0B0B0B; }
+    .ig:hover { color: #0B0B0B; }
+    .btn-primary { background: #0B0B0B; color: #FFFFFF; }
+    @media (max-width: 640px) {
+      .hero {
+        padding: 0.85rem 0.75rem 0;
+        min-height: 0;
+      }
+      .hero-bg { inset: 0.85rem 0.75rem 0; }
+      .hero .wrap { height: min(68vh, 560px); }
+      .hero h1.hero-wordmark { width: min(300px, 78vw); }
+      .hero-meta {
+        left: 1.55rem;
+        bottom: 1.15rem;
+      }
+      .card-visual img.product {
+        inset: 1.05rem;
+        width: calc(100% - 2.1rem);
+        height: calc(100% - 2.1rem);
+      }
+    }
   </style>
 </head>
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a href="#" class="logo" aria-label="After the Show"><img src="ats-logo.png?v=3" alt="ATS" /></a>
+      <a href="#" class="logo" aria-label="After the Show"><img src="ats-logo-dark.png?v=light1" alt="ATS" /></a>
       <div class="nav-actions">
         <div class="nav-drop" id="nav-drop">
           <button class="nav-cta nav-drop-btn" type="button" id="drop-btn" aria-haspopup="true" aria-expanded="false" aria-controls="drop-menu">
@@ -1919,7 +1994,7 @@
         </div>
       </div>
       <div class="hero-meta">
-        <div><strong>Streetwear concept</strong> Specialty effects</div>
+        <div><strong>Specialty effects</strong> Numbered editions</div>
         <div><strong>Made for</strong> Collectors</div>
       </div>
     </section>
@@ -1938,13 +2013,13 @@
             data-name="SOAKED"
             data-desc="White cotton. All-over wet illusion."
             data-price="$92"
-            data-front="products/wet-front.png"
+            data-front="products/cutouts/wet-front.png?v=light1"
             data-stripe="https://buy.stripe.com/test_8x214pe6g4gT4uMcUG5Ne01"
-            data-back="products/wet-back.png">
+            data-back="products/cutouts/wet-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <span class="badge soon">Waitlist</span>
-              <img class="product" src="products/wet-front.png" alt="Wet tee, front" />
+              <img class="product" src="products/cutouts/wet-front.png?v=light1" alt="Wet tee, front" />
             </div>
             <div class="card-body">
               <h3>SOAKED</h3>
@@ -1959,13 +2034,13 @@
             data-name="TRANSFER"
             data-desc="Pink hair-dye bleed at the collar."
             data-price="$92"
-            data-front="products/hair-front.png"
+            data-front="products/cutouts/hair-front.png?v=light1"
             data-stripe="https://buy.stripe.com/test_8x25kFgeo3cP1iA5se5Ne02"
-            data-back="products/hair-back.png">
+            data-back="products/cutouts/hair-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <span class="badge soon">Waitlist</span>
-              <img class="product" src="products/hair-front.png" alt="Pink hair dye tee, front" />
+              <img class="product" src="products/cutouts/hair-front.png?v=light1" alt="Pink hair dye tee, front" />
             </div>
             <div class="card-body">
               <h3>TRANSFER</h3>
@@ -1980,13 +2055,13 @@
             data-name="SMOKE"
             data-desc="Mineral-wash black. X-ray lungs, distressed hem."
             data-price="$92"
-            data-front="products/lung-front.png"
+            data-front="products/cutouts/lung-front.png?v=light1"
             data-stripe="https://buy.stripe.com/test_cNi5kFbY8fZB3qI07U5Ne03"
-            data-back="products/lung-back.png">
+            data-back="products/cutouts/lung-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <span class="badge soon">Waitlist</span>
-              <img class="product" src="products/lung-front.png" alt="Lung tee, front" />
+              <img class="product" src="products/cutouts/lung-front.png?v=light1" alt="Lung tee, front" />
             </div>
             <div class="card-body">
               <h3>SMOKE</h3>
@@ -2001,13 +2076,13 @@
             data-name="LEFT BEHIND"
             data-desc="Cream blank. Blood-splatter residue. FOUND / 3:14."
             data-price="$92"
-            data-front="products/found-front.png"
+            data-front="products/cutouts/found-front.png?v=light1"
             data-stripe="https://buy.stripe.com/test_14AaEZ0fq6p1d1iaMy5Ne04"
-            data-back="products/found-back.png">
+            data-back="products/cutouts/found-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <span class="badge soon">Waitlist</span>
-              <img class="product" src="products/found-front.png" alt="Found tee, front" />
+              <img class="product" src="products/cutouts/found-front.png?v=light1" alt="Found tee, front" />
             </div>
             <div class="card-body">
               <h3>LEFT BEHIND</h3>
@@ -2022,13 +2097,13 @@
             data-name="AFTERGLOW"
             data-desc="Mineral-wash black. Distressed wings on the back."
             data-price="$92"
-            data-front="products/wings-front.png"
+            data-front="products/cutouts/wings-front.png?v=light1"
             data-stripe="https://buy.stripe.com/test_cNieVfgeo6p1d1i5se5Ne05"
-            data-back="products/wings-back.png">
+            data-back="products/cutouts/wings-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <span class="badge soon">Waitlist</span>
-              <img class="product" src="products/wings-front.png" alt="Wings tee, front" />
+              <img class="product" src="products/cutouts/wings-front.png?v=light1" alt="Wings tee, front" />
             </div>
             <div class="card-body">
               <h3>AFTERGLOW</h3>
@@ -2043,13 +2118,13 @@
             data-name="Uniform 3:14"
             data-desc="Washed olive. AFTER THE SHOW / 3:14."
             data-price="$88"
-            data-front="products/314-front.png"
+            data-front="products/cutouts/314-front.png?v=light1"
             data-stripe="https://buy.stripe.com/test_7sYdRb6DO14H8L2f2O5Ne06"
-            data-back="products/314-back.png">
+            data-back="products/cutouts/314-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <span class="badge soon">Waitlist</span>
-              <img class="product" src="products/314-front.png" alt="3:14 olive tee, front" />
+              <img class="product" src="products/cutouts/314-front.png?v=light1" alt="3:14 olive tee, front" />
             </div>
             <div class="card-body">
               <h3>Uniform 3:14</h3>
@@ -2064,13 +2139,13 @@
             data-name="Uniform 3:14"
             data-desc="Mineral-wash black. AFTER THE SHOW / 3:14."
             data-price="$88"
-            data-front="products/314-black-front.png"
+            data-front="products/cutouts/314-black-front.png?v=light1"
             data-stripe="https://buy.stripe.com/test_00w8wRfakfZBaTa4oa5Ne07"
-            data-back="products/314-black-back.png">
+            data-back="products/cutouts/314-black-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <span class="badge soon">Waitlist</span>
-              <img class="product" src="products/314-black-front.png" alt="3:14 black tee, front" />
+              <img class="product" src="products/cutouts/314-black-front.png?v=light1" alt="3:14 black tee, front" />
             </div>
             <div class="card-body">
               <h3>Uniform 3:14</h3>
@@ -2085,13 +2160,13 @@
             data-name="Uniform 3:14"
             data-desc="Washed navy. AFTER THE SHOW / 3:14. FOUND on the back."
             data-price="$88"
-            data-front="products/314-navy-front.png"
+            data-front="products/cutouts/314-navy-front.png?v=light1"
             data-stripe="https://buy.stripe.com/test_6oU6oJ7HS8x9e5mg6S5Ne08"
-            data-back="products/314-navy-back.png">
+            data-back="products/cutouts/314-navy-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <span class="badge soon">Waitlist</span>
-              <img class="product" src="products/314-navy-front.png" alt="3:14 navy tee, front" />
+              <img class="product" src="products/cutouts/314-navy-front.png?v=light1" alt="3:14 navy tee, front" />
             </div>
             <div class="card-body">
               <h3>Uniform 3:14</h3>
@@ -2129,7 +2204,7 @@
       <div class="footer-top">
         <div>
           <h2>Stay close</h2>
-          <p>Drop alerts, fittings, and studio notes. No spam — just the show.</p>
+          <p>Drop alerts, fittings, and studio notes. No spam. Just the show.</p>
           <iframe class="signup-sink" name="signup-sink" title="Signup" tabindex="-1" aria-hidden="true"></iframe>
           <form class="signup" action="https://docs.google.com/forms/d/e/1FAIpQLSe493QerQPuWLMnXTOzYaOZsaiEup3uGCbMOrkkXJkcDmTV1w/formResponse" method="POST" target="signup-sink" onsubmit="var b=this.querySelector('button'); b.textContent='Joined'; b.disabled=true;">
             <input type="email" name="entry.1651860701" placeholder="Email address" required aria-label="Email address" />
