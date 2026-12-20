@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EFZYL7ZCVF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EFZYL7ZCVF');
+  </script>
+  <link rel="icon" href="ats-logo-dark.png?v=light1" />
+  <title>Help | After the Show</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="policy.css" />
+  <style>
+    :root {
+      --muted: #6E6A63;
+      --hairline: rgba(11, 11, 11, 0.12);
+      --plate: #F4F3EF;
+    }
+    button, input { font: inherit; color: inherit; border: none; background: none; }
+    :focus-visible { outline: 1px solid #0B0B0B; outline-offset: 3px; }
+
+    /* ===== Header: DROP / ACCOUNT / BAG, matching the gallery-white homepage ===== */
+    .nav-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .nav-bag {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border-strong);
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .nav-bag:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .nav-cta, .nav-bag {
+      border-color: rgba(11,11,11,0.28);
+      color: #0B0B0B;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 0;
+    }
+    .nav-bag { gap: 0.45rem; }
+    .nav-drop { position: relative; display: inline-flex; }
+    .nav-drop-btn { gap: 0.5rem; }
+    .nav-drop-btn[aria-expanded="true"],
+    .nav-drop-btn[aria-expanded="true"]:hover { background: transparent; color: var(--text); border-color: rgba(11, 11, 11, 0.5); }
+    .nav-drop-chevron { width: 7px; height: 4px; display: block; opacity: 0.7; transition: transform 0.25s ease, opacity 0.2s; }
+    .nav-drop-btn:hover .nav-drop-chevron { opacity: 1; }
+    .nav-drop-btn[aria-expanded="true"] .nav-drop-chevron { transform: rotate(180deg); opacity: 1; }
+    .nav-drop-menu {
+      position: absolute; top: calc(100% + 0.6rem); right: 0; min-width: 11.5rem; padding: 0.3rem 0;
+      background: #FFFFFF; border: 1px solid rgba(11, 11, 11, 0.14); box-shadow: 0 18px 40px rgba(11, 11, 11, 0.08);
+      z-index: 120; opacity: 0; visibility: hidden; transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+    }
+    .nav-drop.open .nav-drop-menu { opacity: 1; visibility: visible; transform: translateY(0); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s; }
+    .drop-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; width: 100%;
+      padding: 0.7rem 1rem; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text);
+    }
+    .drop-item + .drop-item { border-top: 1px solid rgba(11, 11, 11, 0.08); }
+    .drop-item-live:hover { background: rgba(11, 11, 11, 0.04); }
+    .drop-item-soon { color: rgba(11, 11, 11, 0.34); cursor: default; }
+    .drop-soon { font-size: 0.52rem; letter-spacing: 0.2em; color: rgba(11, 11, 11, 0.34); }
+    @media (max-width: 640px) {
+      .nav-actions { gap: 0.4rem; }
+      .nav-actions .nav-cta, .nav-actions .nav-bag { padding: 0.5rem 0.62rem; font-size: 0.62rem; letter-spacing: 0.12em; }
+      .nav-drop-btn { gap: 0.35rem; }
+    }
+    @media (max-width: 359px) {
+      .nav-actions { gap: 0.3rem; }
+      .nav-actions .nav-cta, .nav-actions .nav-bag { padding: 0.48rem 0.48rem; font-size: 0.58rem; letter-spacing: 0.1em; }
+    }
+
+    /* ===== Footer signup (homepage) ===== */
+    .footer h2 { font-family: var(--font-display); font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.55rem; }
+    .footer-top > div > p { color: var(--muted); font-size: 0.9rem; font-weight: 300; margin-bottom: 1.25rem; }
+    .signup { display: flex; border: 1px solid var(--border-strong); max-width: 380px; }
+    .signup input { flex: 1; padding: 0.85rem 1rem; font-size: 0.85rem; outline: none; min-width: 0; }
+    .signup input::placeholder { color: var(--dim); }
+    .signup button { padding: 0.85rem 1.1rem; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; background: var(--text); color: var(--bg); cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+    .signup button:hover { background: #2a2a2a; }
+    .signup-note { font-size: 0.65rem; color: var(--dim); margin-top: 0.55rem; letter-spacing: 0.04em; }
+    .signup-sink { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); border: 0; white-space: nowrap; }
+    .footer-links a[aria-current="page"] { color: var(--text); }
+
+    /* ===== Help page ===== */
+    .help { padding: 4.5rem 0 6rem; }
+    .help-head { padding-bottom: 3.25rem; border-bottom: 1px solid var(--hairline); }
+    .help-kicker { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.85rem; }
+    .help h1 {
+      font-family: var(--font-display); font-weight: 500; font-size: clamp(1.55rem, 4vw, 2.15rem);
+      letter-spacing: 0.16em; line-height: 1.15; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .help-lead { color: var(--muted); font-weight: 300; font-size: 1.05rem; max-width: 46ch; line-height: 1.6; }
+
+    .help-section {
+      display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem;
+      padding: 3.5rem 0; border-bottom: 1px solid var(--hairline);
+    }
+    .help-section:last-child { border-bottom: none; padding-bottom: 0; }
+    @media (min-width: 861px) { .help-section { padding: 1.9rem 0; } .size-table td { padding-top: 0.8rem; padding-bottom: 0.8rem; } }
+    .sec-label { display: flex; flex-direction: column; gap: 0.45rem; }
+    .sec-num { font-size: 0.62rem; letter-spacing: 0.2em; color: var(--dim); }
+    .sec-label h2 { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+
+    .label { display: block; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+
+    /* 01 Track */
+    .track { background: var(--plate); border: 1px solid var(--hairline); padding: 2.25rem 2.25rem 2rem; }
+    .track-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto; gap: 1.5rem; align-items: end; }
+    .field { display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; }
+    .field input {
+      width: 100%; padding: 0.7rem 0; font-size: 0.95rem; font-weight: 400; color: var(--text);
+      border-bottom: 1px solid rgba(11, 11, 11, 0.28); border-radius: 0; transition: border-color 0.2s;
+    }
+    .field input::placeholder { color: #9A968F; font-weight: 300; }
+    .field input:focus { outline: none; border-bottom-color: #0B0B0B; }
+    .field input:focus-visible { outline: none; }
+    .track-btn {
+      height: 2.9rem; padding: 0 1.6rem; background: #0B0B0B; color: #FFFFFF; border-radius: 0;
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+      transition: background 0.2s; white-space: nowrap;
+    }
+    .track-btn:hover { background: #2a2a2a; }
+    .track-hint { margin-top: 1.25rem; font-size: 0.82rem; font-weight: 300; color: var(--muted); line-height: 1.6; }
+    .track-hint a { color: var(--text); text-decoration: underline; text-underline-offset: 0.18em; }
+
+    .track-result { margin-top: 1.75rem; padding-top: 1.6rem; border-top: 1px solid var(--hairline); }
+    .track-result[hidden] { display: none; }
+    .result-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.35rem; }
+    .result-status { font-size: 1.05rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; }
+    .result-order { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-bottom: 1.35rem; }
+    .steps li { position: relative; padding-top: 1rem; border-top: 1px solid rgba(11, 11, 11, 0.16); font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+    .steps li.done { border-top-color: #0B0B0B; color: var(--text); }
+    .steps li::before { content: ""; position: absolute; top: -3.5px; left: 0; width: 6px; height: 6px; background: #FFFFFF; border: 1px solid rgba(11,11,11,0.35); }
+    .track .steps li::before { background: var(--plate); }
+    .steps li.done::before { background: #0B0B0B; border-color: #0B0B0B; }
+    .result-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .result-meta div { display: flex; flex-direction: column; gap: 0.3rem; }
+    .result-meta dd { font-size: 0.9rem; font-weight: 300; color: var(--text); }
+    .result-note { margin-top: 1.25rem; font-size: 0.76rem; font-weight: 300; color: var(--muted); }
+    .track-error { margin-top: 1.25rem; font-size: 0.85rem; font-weight: 300; color: var(--text); }
+    .track-error[hidden] { display: none; }
+
+    /* 02 FAQ */
+    .faq-group + .faq-group { margin-top: 2.5rem; }
+    .faq-group-title { font-size: 0.64rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); padding-bottom: 0.75rem; }
+    .faq-list { border-top: 1px solid var(--hairline); }
+    .faq-item { border-bottom: 1px solid var(--hairline); }
+    .faq-q {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+      padding: 1.15rem 0; text-align: left; cursor: pointer; font-size: 0.98rem; font-weight: 400; color: var(--text);
+      letter-spacing: 0.01em;
+    }
+    .faq-q:hover .faq-q-text { color: #3a3835; }
+    .faq-toggle { position: relative; flex: 0 0 auto; width: 11px; height: 11px; }
+    .faq-toggle::before, .faq-toggle::after { content: ""; position: absolute; background: #0B0B0B; transition: transform 0.25s ease, opacity 0.25s ease; }
+    .faq-toggle::before { left: 0; right: 0; top: 5px; height: 1px; }
+    .faq-toggle::after { top: 0; bottom: 0; left: 5px; width: 1px; }
+    .faq-q[aria-expanded="true"] .faq-toggle::after { transform: scaleY(0); opacity: 0; }
+    .faq-a { overflow: hidden; }
+    .faq-a[hidden] { display: none; }
+    .faq-a-inner { padding: 0 3rem 1.35rem 0; max-width: 62ch; }
+    .faq-a p { color: var(--muted); font-weight: 300; font-size: 0.95rem; line-height: 1.7; }
+    .faq-a p + p { margin-top: 0.6rem; }
+    .faq-a a { color: var(--text); text-decoration: underline; text-underline-offset: 0.18em; }
+
+    /* 03 Sizing */
+    .size-table { width: 100%; border-collapse: collapse; border-top: 1px solid rgba(11, 11, 11, 0.28); }
+    .size-table th, .size-table td { text-align: left; padding: 0.95rem 0.75rem 0.95rem 0; border-bottom: 1px solid var(--hairline); font-weight: 300; }
+    .size-table th { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); padding-top: 0.85rem; padding-bottom: 0.85rem; }
+    .size-table td { font-size: 0.95rem; color: var(--text); }
+    .size-table td:first-child { font-weight: 500; letter-spacing: 0.08em; }
+    .size-table td.fit { color: var(--muted); }
+    .size-table th:last-child, .size-table td:last-child { padding-right: 0; text-align: right; }
+    .size-note { margin-top: 1.1rem; font-size: 0.78rem; font-weight: 300; color: var(--muted); line-height: 1.6; }
+    .care-line { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--hairline); display: flex; gap: 1.5rem; align-items: baseline; }
+    .care-line .label { flex: 0 0 auto; }
+    .care-line p { font-size: 0.92rem; font-weight: 300; color: var(--text); }
+
+    /* 04 Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .contact-col { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
+    .contact-col .label { margin-bottom: 0.35rem; }
+    .contact-email { font-size: 1.05rem; font-weight: 300; letter-spacing: 0.02em; border-bottom: 1px solid rgba(11,11,11,0.3); padding-bottom: 0.1rem; }
+    .contact-email:hover { border-bottom-color: #0B0B0B; }
+    .contact-copy { font-size: 0.9rem; font-weight: 300; color: var(--muted); line-height: 1.65; max-width: 36ch; }
+    .policy-links { display: flex; flex-direction: column; gap: 0.55rem; }
+    .policy-links a { font-size: 0.95rem; font-weight: 300; color: var(--text); display: inline-flex; gap: 0.6rem; align-items: baseline; }
+    .policy-links a:hover { color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .help-section { grid-template-columns: 1fr; gap: 1.75rem; }
+    }
+    @media (max-width: 720px) {
+      .track-form { grid-template-columns: 1fr; gap: 1.35rem; align-items: stretch; }
+      .track-btn { width: 100%; margin-top: 0.35rem; }
+      .result-meta { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+    }
+    @media (max-width: 640px) {
+      .help { padding: 3.25rem 0 4.5rem; }
+      .help-head { padding-bottom: 2.5rem; }
+      .help-section { padding: 2.75rem 0; }
+      .track { padding: 1.6rem 1.25rem 1.5rem; }
+      .faq-a-inner { padding-right: 1.5rem; }
+      .care-line { flex-direction: column; gap: 0.5rem; }
+      .size-table th, .size-table td { padding-right: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo" aria-label="After the Show"><img src="ats-logo-dark.png?v=light1" alt="ATS" /></a>
+      <div class="nav-actions">
+        <div class="nav-drop" id="nav-drop">
+          <button class="nav-cta nav-drop-btn" type="button" id="drop-btn" aria-haspopup="true" aria-expanded="false" aria-controls="drop-menu">
+            Drop
+            <svg class="nav-drop-chevron" viewBox="0 0 8 5" aria-hidden="true" focusable="false"><path d="M0.5 0.75 L4 4.25 L7.5 0.75" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="square"/></svg>
+          </button>
+          <div class="nav-drop-menu" id="drop-menu" role="menu" aria-label="Drops">
+            <a class="drop-item drop-item-live" role="menuitem" href="index.html#shop" data-drop="001" tabindex="-1"><span>001</span></a>
+            <span class="drop-item drop-item-soon" role="menuitem" aria-disabled="true" data-drop="002" tabindex="-1"><span>002</span><span class="drop-soon">Soon</span></span>
+            <span class="drop-item drop-item-soon" role="menuitem" aria-disabled="true" data-drop="003" tabindex="-1"><span>003</span><span class="drop-soon">Soon</span></span>
+          </div>
+        </div>
+        <a class="nav-bag" href="index.html?account=signin">Account</a>
+        <a class="nav-bag" href="index.html#shop">Bag</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="help">
+    <div class="wrap">
+      <div class="help-head">
+        <p class="help-kicker">Client Services</p>
+        <h1>Help</h1>
+        <p class="help-lead">Order status, sizing, care, and store policies.</p>
+      </div>
+
+      <!-- 01 -->
+      <section class="help-section" id="track" aria-labelledby="track-title">
+        <div class="sec-label">
+          <span class="sec-num">01</span>
+          <h2 id="track-title">Track an order</h2>
+        </div>
+        <div>
+          <div class="track">
+            <form class="track-form" id="track-form" novalidate>
+              <div class="field">
+                <label class="label" for="order-number">Order number</label>
+                <input id="order-number" name="order" type="text" placeholder="ATS-1042" autocomplete="off" spellcheck="false" />
+              </div>
+              <div class="field">
+                <label class="label" for="order-email">Email address</label>
+                <input id="order-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" />
+              </div>
+              <button class="track-btn" type="submit">Track order</button>
+            </form>
+            <p class="track-error" id="track-error" role="alert" hidden></p>
+
+            <div class="track-result" id="track-result" role="status" aria-live="polite" hidden>
+              <div class="result-top">
+                <span class="result-status">In transit</span>
+                <span class="result-order" id="result-order">Order ATS-1042</span>
+              </div>
+              <ol class="steps" aria-label="Order progress">
+                <li class="done">Confirmed</li>
+                <li class="done">Shipped</li>
+                <li>Delivered</li>
+              </ol>
+              <dl class="result-meta">
+                <div><dt class="label">Carrier</dt><dd>USPS</dd></div>
+                <div><dt class="label">Tracking</dt><dd>Sent by email</dd></div>
+                <div><dt class="label">Destination</dt><dd>United States</dd></div>
+              </dl>
+              <p class="result-note">Preview readout. Live carrier status connects once order tracking is wired.</p>
+            </div>
+
+            <p class="track-hint">Your order number is in your confirmation email. Tracking is sent by email when the order ships. Need help? <a href="mailto:hello@aftertheshow.shop">hello@aftertheshow.shop</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="help-section" id="faq" aria-labelledby="faq-title">
+        <div class="sec-label">
+          <span class="sec-num">02</span>
+          <h2 id="faq-title">FAQ</h2>
+        </div>
+        <div class="faq">
+
+          <div class="faq-group">
+            <p class="faq-group-title">Drops &amp; Waitlist</p>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1"><span class="faq-q-text">How does Drop 001 work?</span><span class="faq-toggle" aria-hidden="true"></span></button>
+                <div class="faq-a" id="faq-a1" hidden><div class="faq-a-inner"><p>Drop 001 is the current release: eight effect tees, each marked Waitlist. Drops 002 and 003 are listed as Soon.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2"><span class="faq-q-text">How do I get drop alerts?</span><span class="faq-toggle" aria-hidden="true"></span></button>
+                <div class="faq-a" id="faq-a2" hidden><div class="faq-a-inner"><p>Join the list under Stay close at the bottom of any page. Drop alerts only.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <p class="faq-group-title">Shipping &amp; Dispatch</p>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3"><span class="faq-q-text">Where do you ship, and what does it cost?</span><span class="faq-toggle" aria-hidden="true"></span></button>
+                <div class="faq-a" id="faq-a3" hidden><div class="faq-a-inner"><p>We ship to addresses in the United States only. We do not ship internationally. Shipping is $8 flat per order.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4"><span class="faq-q-text">How are orders shipped?</span><span class="faq-toggle" aria-hidden="true"></span></button>
+                <div class="faq-a" id="faq-a4" hidden><div class="faq-a-inner"><p>Orders ship with USPS and include tracking. Orders ship from a US fulfillment partner. Specialty and made-to-order pieces may ship after production. A confirmation email is sent when the order ships.</p><p>Full details: <a href="shipping.html">Shipping</a>.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <p class="faq-group-title">Sizing &amp; Heavyweight Fit</p>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5"><span class="faq-q-text">How does the fit run?</span><span class="faq-toggle" aria-hidden="true"></span></button>
+                <div class="faq-a" id="faq-a5" hidden><div class="faq-a-inner"><p>Every piece starts with silhouette and proportion, cut in heavyweight cloth to sit heavy. The tee is a boxy cut. Use the sizing table below to compare measurements against a tee you already own.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6"><span class="faq-q-text">Which sizes are available?</span><span class="faq-toggle" aria-hidden="true"></span></button>
+                <div class="faq-a" id="faq-a6" hidden><div class="faq-a-inner"><p>S, M, L, and XL. Note that all items are final sale, and we do not offer refunds for incorrect size once an item is produced.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <p class="faq-group-title">Garment Care</p>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a7"><span class="faq-q-text">How do I care for specialty finishes and washes?</span><span class="faq-toggle" aria-hidden="true"></span></button>
+                <div class="faq-a" id="faq-a7" hidden><div class="faq-a-inner"><p>Wash cold, inside out. Hang dry. Avoid high heat to protect the finish.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <p class="faq-group-title">Returns &amp; Exchanges</p>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a8"><span class="faq-q-text">Can I return or exchange an item?</span><span class="faq-toggle" aria-hidden="true"></span></button>
+                <div class="faq-a" id="faq-a8" hidden><div class="faq-a-inner"><p>All items, including DROP 001, are final sale. We do not offer refunds for change of mind or incorrect size once an item is produced. Replacements are available only for items damaged in transit.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a9"><span class="faq-q-text">What if my item arrives damaged?</span><span class="faq-toggle" aria-hidden="true"></span></button>
+                <div class="faq-a" id="faq-a9" hidden><div class="faq-a-inner"><p>If an item arrives damaged in transit, email <a href="mailto:hello@aftertheshow.shop">hello@aftertheshow.shop</a> within 7 days of delivery. Include photos of the packaging and the garment. We replace damaged items only if the item is unworn, unwashed, and tagged.</p><p>Full details: <a href="returns.html">Returns</a>.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="help-section" id="sizing" aria-labelledby="sizing-title">
+        <div class="sec-label">
+          <span class="sec-num">03</span>
+          <h2 id="sizing-title">Sizing &amp; Care</h2>
+        </div>
+        <div>
+          <table class="size-table">
+            <thead>
+              <tr><th scope="col">Size</th><th scope="col">Chest</th><th scope="col">Length</th><th scope="col">Fit</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>S</td><td>22 in</td><td>28 in</td><td class="fit">Boxy</td></tr>
+              <tr><td>M</td><td>23 in</td><td>29 in</td><td class="fit">Boxy</td></tr>
+              <tr><td>L</td><td>25 in</td><td>30 in</td><td class="fit">Boxy</td></tr>
+              <tr><td>XL</td><td>27 in</td><td>31 in</td><td class="fit">Boxy</td></tr>
+            </tbody>
+          </table>
+          <p class="size-note">Standard boxy heavyweight measurements, laid flat. Chest is measured pit to pit. Reference only until final tech pack specs are locked.</p>
+          <div class="care-line">
+            <span class="label">Care</span>
+            <p>Wash cold, inside out. Hang dry.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="help-section" id="contact" aria-labelledby="contact-title">
+        <div class="sec-label">
+          <span class="sec-num">04</span>
+          <h2 id="contact-title">Client Services</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-col">
+            <span class="label">Contact</span>
+            <a class="contact-email" href="mailto:hello@aftertheshow.shop">hello@aftertheshow.shop</a>
+            <p class="contact-copy">Questions about an order, shipping, or a damaged package.</p>
+          </div>
+          <div class="contact-col">
+            <span class="label">Policies</span>
+            <nav class="policy-links" aria-label="Policies">
+              <a href="shipping.html">Shipping</a>
+              <a href="returns.html">Returns</a>
+              <a href="privacy.html">Privacy</a>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <h2>Stay close</h2>
+          <p>Drop alerts, fittings, and studio notes. No spam. Just the show.</p>
+          <iframe class="signup-sink" name="signup-sink" title="Signup" tabindex="-1" aria-hidden="true"></iframe>
+          <form class="signup" action="https://docs.google.com/forms/d/e/1FAIpQLSe493QerQPuWLMnXTOzYaOZsaiEup3uGCbMOrkkXJkcDmTV1w/formResponse" method="POST" target="signup-sink" onsubmit="var b=this.querySelector('button'); b.textContent='Joined'; b.disabled=true;">
+            <input type="email" name="entry.1651860701" placeholder="Email address" required aria-label="Email address" />
+            <button type="submit">Join</button>
+          </form>
+          <p class="signup-note">Drop alerts only.</p>
+        </div>
+        <div>
+          <p class="footer-brand">After the Show</p>
+          <div class="footer-links">
+            <a class="ig" href="https://www.tiktok.com/@aftertheshow.shop" target="_blank" rel="noopener">TikTok @aftertheshow.shop</a>
+            <a href="index.html#shop">Effect Tees</a>
+            <a href="index.html#about">About</a>
+            <a href="help.html" aria-current="page">Help</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="returns.html">Returns</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 After the Show</span>
+        <span>By placing an order you agree to our <a href="shipping.html">Shipping</a> and <a href="returns.html">Returns</a> policies.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // DROP menu
+      var drop = document.getElementById("nav-drop");
+      var dropBtn = document.getElementById("drop-btn");
+      function setDrop(open) {
+        drop.classList.toggle("open", open);
+        dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        drop.querySelectorAll("[role=menuitem]").forEach(function (el) { el.tabIndex = open && !el.hasAttribute("aria-disabled") ? 0 : -1; });
+      }
+      dropBtn.addEventListener("click", function (e) { e.stopPropagation(); setDrop(!drop.classList.contains("open")); });
+      document.addEventListener("click", function (e) { if (!drop.contains(e.target)) setDrop(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setDrop(false); });
+
+      // FAQ accordion
+      document.querySelectorAll(".faq-q").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var open = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          document.getElementById(btn.getAttribute("aria-controls")).hidden = open;
+        });
+      });
+
+      // Track order (client-side preview)
+      var form = document.getElementById("track-form");
+      var result = document.getElementById("track-result");
+      var error = document.getElementById("track-error");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var order = form.order.value.trim();
+        var email = form.email.value.trim();
+        var msg = "";
+        if (!order) msg = "Enter your order number.";
+        else if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg = "Enter the email address used for the order.";
+        if (msg) {
+          error.textContent = msg; error.hidden = false; result.hidden = true; return;
+        }
+        error.hidden = true;
+        document.getElementById("result-order").textContent = "Order " + order.toUpperCase();
+        result.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
