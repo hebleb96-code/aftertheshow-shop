@@ -1951,6 +1951,18 @@
         height: calc(100% - 2.1rem);
       }
     }
+    /* Hero star mark replacing 03:14 */
+    .hero-star { margin: -4.4px 0 26px; line-height: 0; }
+    .hero-star img {
+      display: block;
+      height: 52px;
+      width: auto;
+      filter: drop-shadow(0 2px 14px rgba(0,0,0,0.55));
+    }
+    @media (max-width: 640px) {
+      .hero-star { margin: -3.6px 0 22px; }
+      .hero-star img { height: 42px; }
+    }
   </style>
 </head>
 <body>
@@ -1988,7 +2000,7 @@
       </div>
       <div class="wrap">
         <h1 class="hero-wordmark"><img src="wordmarks/08-extended.svg" alt="After the Show" /></h1>
-        <p class="hero-time">03:14</p>
+        <div class="hero-star"><img src="ats-star-white.png" alt="" /></div>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#shop">Shop</a>
         </div>
