@@ -387,8 +387,32 @@
       height: calc(100% - 3.2rem);
       object-fit: contain;
       object-position: center;
-      transition: transform 0.45s ease;
+      transition: transform 0.45s ease, opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1);
       filter: drop-shadow(0 14px 18px rgba(11,11,11,0.10));
+    }
+
+    .card-visual img.product-front {
+      z-index: 0;
+      opacity: 1;
+    }
+
+    .card-visual img.product-back {
+      z-index: 1;
+      opacity: 0;
+    }
+
+    /* Fine pointers only. Coarse touch does not match, so a tap cannot leave the plate on the back. */
+    @media (hover: hover) and (pointer: fine) {
+      .card-visual:has(img.product-back.is-ready):hover img.product-front {
+        opacity: 0;
+      }
+      .card-visual:hover img.product-back.is-ready {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-visual img.product { transition: none; }
     }
 
     .card:hover .card-visual img.product {
@@ -2544,7 +2568,8 @@
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product" src="products/cutouts/wet-front.png?v=light1" alt="Wet tee, front" />
+              <img class="product product-front" src="products/cutouts/wet-front.png?v=light1" alt="Wet tee, front" />
+              <img class="product product-back" src="products/cutouts/wet-back.png?v=light1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>SOAKED</h3>
@@ -2566,7 +2591,8 @@
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product" src="products/cutouts/hair-front.png?v=light1" alt="Pink hair dye tee, front" />
+              <img class="product product-front" src="products/cutouts/hair-front.png?v=light1" alt="Pink hair dye tee, front" />
+              <img class="product product-back" src="products/cutouts/hair-back.png?v=light1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>TRANSFER</h3>
@@ -2588,7 +2614,8 @@
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product" src="products/cutouts/lung-front.png?v=light1" alt="Lung tee, front" />
+              <img class="product product-front" src="products/cutouts/lung-front.png?v=light1" alt="Lung tee, front" />
+              <img class="product product-back" src="products/cutouts/lung-back.png?v=light1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>SMOKE</h3>
@@ -2610,7 +2637,8 @@
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product" src="products/cutouts/found-front.png?v=light1" alt="Found tee, front" />
+              <img class="product product-front" src="products/cutouts/found-front.png?v=light1" alt="Found tee, front" />
+              <img class="product product-back" src="products/cutouts/found-back.png?v=light1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>LEFT BEHIND</h3>
@@ -2632,7 +2660,8 @@
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product" src="products/cutouts/wings-front.png?v=light1" alt="Wings tee, front" />
+              <img class="product product-front" src="products/cutouts/wings-front.png?v=light1" alt="Wings tee, front" />
+              <img class="product product-back" src="products/cutouts/wings-back.png?v=light1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>AFTERGLOW</h3>
@@ -2654,7 +2683,8 @@
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product" src="products/cutouts/314-front.png?v=light1" alt="3:14 olive tee, front" />
+              <img class="product product-front" src="products/cutouts/314-front.png?v=light1" alt="3:14 olive tee, front" />
+              <img class="product product-back" src="products/cutouts/314-back.png?v=light1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>Uniform 3:14</h3>
@@ -2676,7 +2706,8 @@
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product" src="products/cutouts/314-black-front.png?v=light1" alt="3:14 black tee, front" />
+              <img class="product product-front" src="products/cutouts/314-black-front.png?v=light1" alt="3:14 black tee, front" />
+              <img class="product product-back" src="products/cutouts/314-black-back.png?v=light1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>Uniform 3:14</h3>
@@ -2698,7 +2729,8 @@
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product" src="products/cutouts/314-navy-front.png?v=light1" alt="3:14 navy tee, front" />
+              <img class="product product-front" src="products/cutouts/314-navy-front.png?v=light1" alt="3:14 navy tee, front" />
+              <img class="product product-back" src="products/cutouts/314-navy-back.png?v=light1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>Uniform 3:14</h3>
@@ -3074,7 +3106,16 @@
         });
       }
 
+      function markBackReady(el) {
+        function ready() {
+          if (el.naturalWidth > 0) el.classList.add("is-ready");
+        }
+        if (el.complete) ready();
+        else el.addEventListener("load", ready);
+      }
+
       document.querySelectorAll("img.product").forEach(hideBroken);
+      document.querySelectorAll("img.product-back").forEach(markBackReady);
       hideBroken(img);
 
       function lockScroll() {
