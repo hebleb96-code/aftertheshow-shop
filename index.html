@@ -594,19 +594,35 @@
       position: absolute;
       top: 0.9rem;
       left: 1rem;
-      z-index: 2;
+      z-index: 3;
       font-size: 0.58rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      padding: 0;
+      padding: 0 0 2px;
       background: transparent;
       border: none;
+      border-radius: 0;
       color: #6B6862;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
     }
 
     .badge.sold { color: #e8a090; border-color: rgba(184, 92, 74, 0.4); }
     .badge.soon { color: #6B6862; border: none; }
     .badge.live { color: #a8c4a0; border-color: rgba(120, 160, 110, 0.35); }
+    button.badge:hover,
+    button.badge:focus-visible { color: #0B0B0B; }
+    button.badge:focus-visible { outline: 1px solid #0B0B0B; outline-offset: 3px; }
+    button.badge::after {
+      content: "";
+      display: block;
+      height: 1px;
+      background: transparent;
+      margin-top: 3px;
+    }
+    button.badge:hover::after,
+    button.badge:focus-visible::after { background: #0B0B0B; }
 
     .card-body {
       padding: 1.15rem 1.15rem 1.35rem;
@@ -637,7 +653,9 @@
     .card-foot {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
       margin-top: 0.75rem;
       padding-top: 0.75rem;
       border-top: 1px solid var(--border);
@@ -1172,6 +1190,11 @@
     .viewer-info .btn {
       width: 100%;
       margin-top: 0.15rem;
+    }
+
+    .viewer-info { min-height: 0; }
+    @media (min-width: 760px) {
+      .viewer-info { overflow-y: auto; }
     }
 
     /* Cart drawer */
@@ -2231,6 +2254,110 @@
       .nav-actions .nav-cta,
       .nav-actions .nav-bag { padding: 0.48rem 0.48rem; font-size: 0.58rem; letter-spacing: 0.1em; }
     }
+
+    /* Piece waitlist */
+    .card-waitlist {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #0B0B0B;
+      cursor: pointer;
+      background: #FFFFFF;
+      border: 1px solid rgba(11, 11, 11, 0.28);
+      border-radius: 0;
+      padding: 0.38rem 0.5rem;
+      line-height: 1;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .card-waitlist:hover,
+    .card-waitlist:focus-visible {
+      background: #0B0B0B;
+      color: #FFFFFF;
+      border-color: #0B0B0B;
+    }
+    .card-waitlist:focus-visible { outline: 1px solid #0B0B0B; outline-offset: 3px; }
+
+    .waitlist-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+    }
+    .waitlist-form,
+    .waitlist-done { border-radius: 0; }
+    .waitlist-form[hidden],
+    .waitlist-done[hidden],
+    #add-to-waitlist[hidden] { display: none !important; }
+    .waitlist-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .waitlist-form input {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid rgba(11, 11, 11, 0.22);
+      border-radius: 0;
+      background: #FFFFFF;
+      color: #0B0B0B;
+      padding: 0.85rem 0.9rem;
+      font: 300 0.9rem "DM Sans", system-ui, sans-serif;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .waitlist-form input[hidden] { display: none !important; }
+    .waitlist-form input::placeholder { color: #8A8781; }
+    .waitlist-form input:focus { border-color: #0B0B0B; }
+    #add-to-waitlist {
+      width: 100%;
+      margin-top: 0;
+      border: 1px solid #0B0B0B;
+      border-radius: 0;
+      background: #0B0B0B;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    #add-to-waitlist:hover,
+    #add-to-waitlist:focus-visible {
+      background: #FFFFFF;
+      color: #0B0B0B;
+    }
+    .waitlist-done {
+      border: 1px solid rgba(11, 11, 11, 0.10);
+      background: #F4F3EF;
+      padding: 1rem 1rem 1.05rem;
+    }
+    .waitlist-kicker {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #0B0B0B;
+      margin: 0 0 0.45rem;
+    }
+    .waitlist-confirm {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.5;
+      color: #0B0B0B;
+      margin: 0;
+    }
+    .viewer-info .btn-ghost {
+      border-radius: 0;
+      cursor: pointer;
+      background: #FFFFFF;
+      color: #0B0B0B;
+      border: 1px solid rgba(11, 11, 11, 0.28);
+    }
+    .viewer-info .btn-ghost:hover {
+      background: #0B0B0B;
+      color: #FFFFFF;
+      border-color: #0B0B0B;
+    }
   </style>
 
 <style id="pl-styles">
@@ -2407,7 +2534,7 @@
         </div>
 
         <div class="grid">
-          <article class="card" tabindex="0" role="button" aria-haspopup="dialog"
+          <article class="card" tabindex="0"
             data-name="SOAKED"
             data-desc="White cotton. All-over wet illusion."
             data-price="$92"
@@ -2416,7 +2543,7 @@
             data-back="products/cutouts/wet-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
-              <span class="badge soon">Waitlist</span>
+              <button type="button" class="badge soon waitlist-open">Waitlist</button>
               <img class="product" src="products/cutouts/wet-front.png?v=light1" alt="Wet tee, front" />
             </div>
             <div class="card-body">
@@ -2424,11 +2551,12 @@
               <p>White cotton. All-over wet illusion.</p>
               <div class="card-foot">
                 <span class="price">$92</span>
+                <button type="button" class="card-waitlist waitlist-open">Waitlist</button>
               </div>
             </div>
           </article>
 
-          <article class="card" tabindex="0" role="button" aria-haspopup="dialog"
+          <article class="card" tabindex="0"
             data-name="TRANSFER"
             data-desc="Pink hair-dye bleed at the collar."
             data-price="$92"
@@ -2437,7 +2565,7 @@
             data-back="products/cutouts/hair-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
-              <span class="badge soon">Waitlist</span>
+              <button type="button" class="badge soon waitlist-open">Waitlist</button>
               <img class="product" src="products/cutouts/hair-front.png?v=light1" alt="Pink hair dye tee, front" />
             </div>
             <div class="card-body">
@@ -2445,11 +2573,12 @@
               <p>Pink hair-dye bleed at the collar.</p>
               <div class="card-foot">
                 <span class="price">$92</span>
+                <button type="button" class="card-waitlist waitlist-open">Waitlist</button>
               </div>
             </div>
           </article>
 
-          <article class="card" tabindex="0" role="button" aria-haspopup="dialog"
+          <article class="card" tabindex="0"
             data-name="SMOKE"
             data-desc="Mineral-wash black. X-ray lungs, distressed hem."
             data-price="$92"
@@ -2458,7 +2587,7 @@
             data-back="products/cutouts/lung-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
-              <span class="badge soon">Waitlist</span>
+              <button type="button" class="badge soon waitlist-open">Waitlist</button>
               <img class="product" src="products/cutouts/lung-front.png?v=light1" alt="Lung tee, front" />
             </div>
             <div class="card-body">
@@ -2466,11 +2595,12 @@
               <p>Mineral-wash black. X-ray lungs, distressed hem.</p>
               <div class="card-foot">
                 <span class="price">$92</span>
+                <button type="button" class="card-waitlist waitlist-open">Waitlist</button>
               </div>
             </div>
           </article>
 
-          <article class="card" tabindex="0" role="button" aria-haspopup="dialog"
+          <article class="card" tabindex="0"
             data-name="LEFT BEHIND"
             data-desc="Cream blank. Blood-splatter residue. FOUND / 3:14."
             data-price="$92"
@@ -2479,7 +2609,7 @@
             data-back="products/cutouts/found-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
-              <span class="badge soon">Waitlist</span>
+              <button type="button" class="badge soon waitlist-open">Waitlist</button>
               <img class="product" src="products/cutouts/found-front.png?v=light1" alt="Found tee, front" />
             </div>
             <div class="card-body">
@@ -2487,11 +2617,12 @@
               <p>Cream blank. Blood-splatter residue. FOUND / 3:14.</p>
               <div class="card-foot">
                 <span class="price">$92</span>
+                <button type="button" class="card-waitlist waitlist-open">Waitlist</button>
               </div>
             </div>
           </article>
 
-          <article class="card" tabindex="0" role="button" aria-haspopup="dialog"
+          <article class="card" tabindex="0"
             data-name="AFTERGLOW"
             data-desc="Mineral-wash black. Distressed wings on the back."
             data-price="$92"
@@ -2500,7 +2631,7 @@
             data-back="products/cutouts/wings-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
-              <span class="badge soon">Waitlist</span>
+              <button type="button" class="badge soon waitlist-open">Waitlist</button>
               <img class="product" src="products/cutouts/wings-front.png?v=light1" alt="Wings tee, front" />
             </div>
             <div class="card-body">
@@ -2508,11 +2639,12 @@
               <p>Mineral-wash black. Distressed wings on the back.</p>
               <div class="card-foot">
                 <span class="price">$92</span>
+                <button type="button" class="card-waitlist waitlist-open">Waitlist</button>
               </div>
             </div>
           </article>
 
-          <article class="card" tabindex="0" role="button" aria-haspopup="dialog"
+          <article class="card" tabindex="0"
             data-name="Uniform 3:14"
             data-desc="Washed olive. AFTER THE SHOW / 3:14."
             data-price="$88"
@@ -2521,7 +2653,7 @@
             data-back="products/cutouts/314-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
-              <span class="badge soon">Waitlist</span>
+              <button type="button" class="badge soon waitlist-open">Waitlist</button>
               <img class="product" src="products/cutouts/314-front.png?v=light1" alt="3:14 olive tee, front" />
             </div>
             <div class="card-body">
@@ -2529,11 +2661,12 @@
               <p>Washed olive. AFTER THE SHOW / 3:14.</p>
               <div class="card-foot">
                 <span class="price">$88</span>
+                <button type="button" class="card-waitlist waitlist-open">Waitlist</button>
               </div>
             </div>
           </article>
 
-          <article class="card" tabindex="0" role="button" aria-haspopup="dialog"
+          <article class="card" tabindex="0"
             data-name="Uniform 3:14"
             data-desc="Mineral-wash black. AFTER THE SHOW / 3:14."
             data-price="$88"
@@ -2542,7 +2675,7 @@
             data-back="products/cutouts/314-black-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
-              <span class="badge soon">Waitlist</span>
+              <button type="button" class="badge soon waitlist-open">Waitlist</button>
               <img class="product" src="products/cutouts/314-black-front.png?v=light1" alt="3:14 black tee, front" />
             </div>
             <div class="card-body">
@@ -2550,11 +2683,12 @@
               <p>Mineral-wash black. AFTER THE SHOW / 3:14.</p>
               <div class="card-foot">
                 <span class="price">$88</span>
+                <button type="button" class="card-waitlist waitlist-open">Waitlist</button>
               </div>
             </div>
           </article>
 
-          <article class="card" tabindex="0" role="button" aria-haspopup="dialog"
+          <article class="card" tabindex="0"
             data-name="Uniform 3:14"
             data-desc="Washed navy. AFTER THE SHOW / 3:14. FOUND on the back."
             data-price="$88"
@@ -2563,7 +2697,7 @@
             data-back="products/cutouts/314-navy-back.png?v=light1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
-              <span class="badge soon">Waitlist</span>
+              <button type="button" class="badge soon waitlist-open">Waitlist</button>
               <img class="product" src="products/cutouts/314-navy-front.png?v=light1" alt="3:14 navy tee, front" />
             </div>
             <div class="card-body">
@@ -2571,6 +2705,7 @@
               <p>Washed navy. AFTER THE SHOW / 3:14. FOUND on the back.</p>
               <div class="card-foot">
                 <span class="price">$88</span>
+                <button type="button" class="card-waitlist waitlist-open">Waitlist</button>
               </div>
             </div>
           </article>
@@ -2671,7 +2806,17 @@
           <button type="button" class="size-btn" data-size="L">L</button>
           <button type="button" class="size-btn" data-size="XL">XL</button>
         </div>
-        <button type="button" class="btn btn-primary" id="add-to-bag">Add to bag</button>
+        <div class="waitlist-block">
+          <form class="waitlist-form" id="waitlist-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe493QerQPuWLMnXTOzYaOZsaiEup3uGCbMOrkkXJkcDmTV1w/formResponse" method="POST">
+            <input type="email" name="entry.1651860701" placeholder="Email address" required autocomplete="email" aria-label="Email address" hidden />
+            <button type="submit" class="btn btn-primary" id="add-to-waitlist">Add to waitlist</button>
+          </form>
+          <div class="waitlist-done" id="waitlist-done" hidden>
+            <p class="waitlist-kicker">On the waitlist</p>
+            <p class="waitlist-confirm">You're on the waitlist for <span id="waitlist-piece"></span>.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="add-to-bag">Add to bag</button>
       </div>
     </div>
   </div>
@@ -2915,6 +3060,10 @@
       var views = [];
       var currentProduct = null;
       var selectedSize = "M";
+      var waitlistBtn = document.getElementById("add-to-waitlist");
+      var waitlistForm = document.getElementById("waitlist-form");
+      var waitlistDone = document.getElementById("waitlist-done");
+      var waitlistPiece = document.getElementById("waitlist-piece");
 
       function hideBroken(el) {
         el.addEventListener("error", function () {
@@ -3126,7 +3275,42 @@
         });
       }
 
-      function openViewer(card) {
+      function waitlistField() {
+        return waitlistForm.querySelector('input[name="entry.1651860701"]');
+      }
+
+      function resetWaitlist(showForm) {
+        waitlistDone.hidden = true;
+        waitlistForm.hidden = false;
+        waitlistBtn.hidden = false;
+        waitlistBtn.disabled = false;
+        waitlistForm.reset();
+        var field = waitlistField();
+        if (field) field.hidden = !showForm;
+        if (waitlistPiece) waitlistPiece.textContent = "";
+      }
+
+      function revealWaitlist() {
+        if (!currentProduct) return;
+        waitlistDone.hidden = true;
+        waitlistForm.hidden = false;
+        waitlistBtn.hidden = false;
+        waitlistBtn.disabled = false;
+        var field = waitlistField();
+        if (field) {
+          field.hidden = false;
+          field.focus();
+        }
+      }
+
+      function confirmWaitlist() {
+        if (!currentProduct) return;
+        waitlistPiece.textContent = currentProduct.name;
+        waitlistForm.hidden = true;
+        waitlistDone.hidden = false;
+      }
+
+      function openViewer(card, showForm) {
         currentProduct = {
           name: card.dataset.name,
           desc: card.dataset.desc,
@@ -3143,12 +3327,18 @@
         descEl.textContent = card.dataset.desc;
         priceEl.textContent = card.dataset.price;
         setSize("M");
+        resetWaitlist(!!showForm);
         closeOtherOverlays("viewer");
         viewer.hidden = false;
         viewer.classList.add("open");
         lockScroll();
         showView(0);
-        viewer.querySelector(".viewer-close").focus();
+        if (showForm) {
+          var field = waitlistField();
+          if (field) field.focus();
+        } else {
+          viewer.querySelector(".viewer-close").focus();
+        }
       }
 
       function closeViewer() {
@@ -3185,11 +3375,17 @@
       }
 
       document.querySelectorAll(".card[data-name]").forEach(function (card) {
-        card.addEventListener("click", function () { openViewer(card); });
+        card.querySelectorAll(".waitlist-open").forEach(function (btn) {
+          btn.setAttribute("aria-label", "Join the waitlist for " + card.dataset.name);
+        });
+        card.addEventListener("click", function (e) {
+          openViewer(card, !!e.target.closest(".waitlist-open"));
+        });
         card.addEventListener("keydown", function (e) {
+          if (e.target !== card) return;
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            openViewer(card);
+            openViewer(card, false);
           }
         });
       });
@@ -3204,6 +3400,29 @@
       });
       sizeBtns.forEach(function (btn) {
         btn.addEventListener("click", function () { setSize(btn.dataset.size); });
+      });
+      waitlistBtn.addEventListener("click", function (e) {
+        var field = waitlistField();
+        if (field && field.hidden) {
+          e.preventDefault();
+          revealWaitlist();
+        }
+      });
+      waitlistForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = waitlistField();
+        if (!input || input.hidden) {
+          revealWaitlist();
+          return;
+        }
+        var body = new URLSearchParams();
+        body.set("entry.1651860701", input.value);
+        fetch(waitlistForm.action, {
+          method: "POST",
+          mode: "no-cors",
+          body: body
+        }).catch(function () {});
+        confirmWaitlist();
       });
       document.getElementById("add-to-bag").addEventListener("click", addToBag);
 
