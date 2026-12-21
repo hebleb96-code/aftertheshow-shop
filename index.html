@@ -387,8 +387,9 @@
       height: calc(100% - 3.2rem);
       object-fit: contain;
       object-position: center;
-      transition: transform 0.45s ease, opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: opacity 0.25s ease, transform 0.45s ease;
       filter: drop-shadow(0 14px 18px rgba(11,11,11,0.10));
+      pointer-events: none;
     }
 
     .card-visual img.product-front {
@@ -401,22 +402,17 @@
       opacity: 0;
     }
 
-    /* Fine pointers only. Coarse touch does not match, so a tap cannot leave the plate on the back. */
-    @media (hover: hover) and (pointer: fine) {
-      .card-visual:has(img.product-back.is-ready):hover img.product-front {
-        opacity: 0;
-      }
-      .card-visual:hover img.product-back.is-ready {
-        opacity: 1;
-      }
+    .card:hover .card-visual img.product {
+      transform: scale(1.02);
+    }
+
+    @media (hover: hover) {
+      .card:hover .card-visual img.product-front { opacity: 0; }
+      .card:hover .card-visual img.product-back { opacity: 1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .card-visual img.product { transition: none; }
-    }
-
-    .card:hover .card-visual img.product {
-      transform: scale(1.02);
     }
 
     .dev-card {
@@ -3106,16 +3102,7 @@
         });
       }
 
-      function markBackReady(el) {
-        function ready() {
-          if (el.naturalWidth > 0) el.classList.add("is-ready");
-        }
-        if (el.complete) ready();
-        else el.addEventListener("load", ready);
-      }
-
       document.querySelectorAll("img.product").forEach(hideBroken);
-      document.querySelectorAll("img.product-back").forEach(markBackReady);
       hideBroken(img);
 
       function lockScroll() {
