@@ -11,7 +11,22 @@
     gtag('config', 'G-EFZYL7ZCVF');
   </script>
   <link rel="icon" href="ats-logo-dark.png?v=outline2" />
-  <title>After the Show</title>
+  <title>After the Show | Men's Streetwear</title>
+  <meta name="description" content="After the Show is a men's streetwear label. Architectural cuts, heavyweight cloth, and experimental surfaces." />
+  <link rel="canonical" href="https://aftertheshow.shop/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="After the Show" />
+  <meta property="og:title" content="After the Show | Men's Streetwear" />
+  <meta property="og:description" content="After the Show is a men's streetwear label. Architectural cuts, heavyweight cloth, and experimental surfaces." />
+  <meta property="og:url" content="https://aftertheshow.shop/" />
+  <meta property="og:image" content="https://aftertheshow.shop/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="After the Show ATS logo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="After the Show | Men's Streetwear" />
+  <meta name="twitter:description" content="After the Show is a men's streetwear label. Architectural cuts, heavyweight cloth, and experimental surfaces." />
+  <meta name="twitter:image" content="https://aftertheshow.shop/og-image.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
@@ -1979,6 +1994,9 @@
     .acct-profile[hidden] { display: none; }
 
     .nav-account { cursor: pointer; }
+    .nav-account[hidden],
+    .nav-bag[hidden],
+    .ft-col a[hidden] { display: none !important; }
     #account-drawer .drawer-panel { animation: acct-slide 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes acct-slide { from { transform: translateX(100%); } to { transform: translateX(0); } }
     @media (prefers-reduced-motion: reduce) { #account-drawer .drawer-panel { animation: none; } }
@@ -2513,7 +2531,7 @@
             <span class="drop-item drop-item-soon" role="menuitem" aria-disabled="true" data-drop="003" tabindex="-1"><span>003</span><span class="drop-soon">Soon</span></span>
           </div>
         </div>
-        <button class="nav-bag nav-account" type="button" id="account-btn" aria-haspopup="dialog" aria-controls="account-drawer" aria-expanded="false">Account</button>
+        <button class="nav-bag nav-account" type="button" id="account-btn" hidden aria-haspopup="dialog" aria-controls="account-drawer" aria-expanded="false">Account</button>
         <button class="nav-bag" type="button" id="bag-btn" aria-label="Open bag">
           Bag
           <span class="bag-count" id="bag-count" hidden>0</span>
@@ -2558,14 +2576,14 @@
             data-name="SOAKED"
             data-desc="White cotton. All-over wet illusion."
             data-price="$92"
-            data-front="products/cutouts/wet-front.png?v=light1"
+            data-front="products/cutouts/wet-front.webp?v=webp1"
             data-stripe="https://buy.stripe.com/test_8x214pe6g4gT4uMcUG5Ne01"
-            data-back="products/cutouts/wet-back.png?v=light1">
+            data-back="products/cutouts/wet-back.webp?v=webp1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product product-front" src="products/cutouts/wet-front.png?v=light1" alt="Wet tee, front" />
-              <img class="product product-back" src="products/cutouts/wet-back.png?v=light1" alt="" aria-hidden="true" />
+              <img class="product product-front" src="products/cutouts/wet-front.webp?v=webp1" alt="Wet tee, front" />
+              <img class="product product-back" data-src="products/cutouts/wet-back.webp?v=webp1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>SOAKED</h3>
@@ -2581,14 +2599,14 @@
             data-name="TRANSFER"
             data-desc="Pink hair-dye bleed at the collar."
             data-price="$92"
-            data-front="products/cutouts/hair-front.png?v=light1"
+            data-front="products/cutouts/hair-front.webp?v=webp1"
             data-stripe="https://buy.stripe.com/test_8x25kFgeo3cP1iA5se5Ne02"
-            data-back="products/cutouts/hair-back.png?v=light1">
+            data-back="products/cutouts/hair-back.webp?v=webp1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product product-front" src="products/cutouts/hair-front.png?v=light1" alt="Pink hair dye tee, front" />
-              <img class="product product-back" src="products/cutouts/hair-back.png?v=light1" alt="" aria-hidden="true" />
+              <img class="product product-front" src="products/cutouts/hair-front.webp?v=webp1" alt="Pink hair dye tee, front" />
+              <img class="product product-back" data-src="products/cutouts/hair-back.webp?v=webp1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>TRANSFER</h3>
@@ -2604,14 +2622,14 @@
             data-name="SMOKE"
             data-desc="Mineral-wash black. X-ray lungs, distressed hem."
             data-price="$92"
-            data-front="products/cutouts/lung-front.png?v=light1"
+            data-front="products/cutouts/lung-front.webp?v=webp1"
             data-stripe="https://buy.stripe.com/test_cNi5kFbY8fZB3qI07U5Ne03"
-            data-back="products/cutouts/lung-back.png?v=light1">
+            data-back="products/cutouts/lung-back.webp?v=webp1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product product-front" src="products/cutouts/lung-front.png?v=light1" alt="Lung tee, front" />
-              <img class="product product-back" src="products/cutouts/lung-back.png?v=light1" alt="" aria-hidden="true" />
+              <img class="product product-front" src="products/cutouts/lung-front.webp?v=webp1" alt="Lung tee, front" />
+              <img class="product product-back" data-src="products/cutouts/lung-back.webp?v=webp1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>SMOKE</h3>
@@ -2627,14 +2645,14 @@
             data-name="LEFT BEHIND"
             data-desc="Cream blank. Blood-splatter residue. FOUND / 3:14."
             data-price="$92"
-            data-front="products/cutouts/found-front.png?v=light1"
+            data-front="products/cutouts/found-front.webp?v=webp1"
             data-stripe="https://buy.stripe.com/test_14AaEZ0fq6p1d1iaMy5Ne04"
-            data-back="products/cutouts/found-back.png?v=light1">
+            data-back="products/cutouts/found-back.webp?v=webp1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product product-front" src="products/cutouts/found-front.png?v=light1" alt="Found tee, front" />
-              <img class="product product-back" src="products/cutouts/found-back.png?v=light1" alt="" aria-hidden="true" />
+              <img class="product product-front" src="products/cutouts/found-front.webp?v=webp1" alt="Found tee, front" />
+              <img class="product product-back" data-src="products/cutouts/found-back.webp?v=webp1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>LEFT BEHIND</h3>
@@ -2650,14 +2668,14 @@
             data-name="AFTERGLOW"
             data-desc="Mineral-wash black. Distressed wings on the back."
             data-price="$92"
-            data-front="products/cutouts/wings-front.png?v=light1"
+            data-front="products/cutouts/wings-front.webp?v=webp1"
             data-stripe="https://buy.stripe.com/test_cNieVfgeo6p1d1i5se5Ne05"
-            data-back="products/cutouts/wings-back.png?v=light1">
+            data-back="products/cutouts/wings-back.webp?v=webp1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product product-front" src="products/cutouts/wings-front.png?v=light1" alt="Wings tee, front" />
-              <img class="product product-back" src="products/cutouts/wings-back.png?v=light1" alt="" aria-hidden="true" />
+              <img class="product product-front" src="products/cutouts/wings-front.webp?v=webp1" alt="Wings tee, front" />
+              <img class="product product-back" data-src="products/cutouts/wings-back.webp?v=webp1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>AFTERGLOW</h3>
@@ -2673,14 +2691,14 @@
             data-name="Uniform 3:14"
             data-desc="Washed olive. AFTER THE SHOW / 3:14."
             data-price="$88"
-            data-front="products/cutouts/314-front.png?v=light1"
+            data-front="products/cutouts/314-front.webp?v=webp1"
             data-stripe="https://buy.stripe.com/test_7sYdRb6DO14H8L2f2O5Ne06"
-            data-back="products/cutouts/314-back.png?v=light1">
+            data-back="products/cutouts/314-back.webp?v=webp1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product product-front" src="products/cutouts/314-front.png?v=light1" alt="3:14 olive tee, front" />
-              <img class="product product-back" src="products/cutouts/314-back.png?v=light1" alt="" aria-hidden="true" />
+              <img class="product product-front" src="products/cutouts/314-front.webp?v=webp1" alt="3:14 olive tee, front" />
+              <img class="product product-back" data-src="products/cutouts/314-back.webp?v=webp1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>Uniform 3:14</h3>
@@ -2696,14 +2714,14 @@
             data-name="Uniform 3:14"
             data-desc="Mineral-wash black. AFTER THE SHOW / 3:14."
             data-price="$88"
-            data-front="products/cutouts/314-black-front.png?v=light1"
+            data-front="products/cutouts/314-black-front.webp?v=webp1"
             data-stripe="https://buy.stripe.com/test_00w8wRfakfZBaTa4oa5Ne07"
-            data-back="products/cutouts/314-black-back.png?v=light1">
+            data-back="products/cutouts/314-black-back.webp?v=webp1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product product-front" src="products/cutouts/314-black-front.png?v=light1" alt="3:14 black tee, front" />
-              <img class="product product-back" src="products/cutouts/314-black-back.png?v=light1" alt="" aria-hidden="true" />
+              <img class="product product-front" src="products/cutouts/314-black-front.webp?v=webp1" alt="3:14 black tee, front" />
+              <img class="product product-back" data-src="products/cutouts/314-black-back.webp?v=webp1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>Uniform 3:14</h3>
@@ -2719,14 +2737,14 @@
             data-name="Uniform 3:14"
             data-desc="Washed navy. AFTER THE SHOW / 3:14. FOUND on the back."
             data-price="$88"
-            data-front="products/cutouts/314-navy-front.png?v=light1"
+            data-front="products/cutouts/314-navy-front.webp?v=webp1"
             data-stripe="https://buy.stripe.com/test_6oU6oJ7HS8x9e5mg6S5Ne08"
-            data-back="products/cutouts/314-navy-back.png?v=light1">
+            data-back="products/cutouts/314-navy-back.webp?v=webp1">
             <div class="card-visual">
               <span class="ph" aria-hidden="true"></span>
               <button type="button" class="badge soon waitlist-open">Waitlist</button>
-              <img class="product product-front" src="products/cutouts/314-navy-front.png?v=light1" alt="3:14 navy tee, front" />
-              <img class="product product-back" src="products/cutouts/314-navy-back.png?v=light1" alt="" aria-hidden="true" />
+              <img class="product product-front" src="products/cutouts/314-navy-front.webp?v=webp1" alt="3:14 navy tee, front" />
+              <img class="product product-back" data-src="products/cutouts/314-navy-back.webp?v=webp1" alt="" aria-hidden="true" />
             </div>
             <div class="card-body">
               <h3>Uniform 3:14</h3>
@@ -2789,7 +2807,7 @@
         <nav class="ft-col" aria-label="House">
           <p class="ft-label">House</p>
           <a href="#about">About</a>
-          <a href="#account" data-ft-account>Account</a>
+          <a href="#account" data-ft-account hidden>Account</a>
           <a href="https://www.tiktok.com/@aftertheshow.shop" target="_blank" rel="noopener">TikTok</a>
         </nav>
       </div>
@@ -3338,7 +3356,16 @@
         waitlistDone.hidden = false;
       }
 
+      function loadCardBack(card) {
+        if (!card) return;
+        var back = card.querySelector("img.product-back");
+        if (!back || back.getAttribute("src")) return;
+        var src = back.getAttribute("data-src") || card.getAttribute("data-back");
+        if (src) back.src = src;
+      }
+
       function openViewer(card, showForm) {
+        loadCardBack(card);
         currentProduct = {
           name: card.dataset.name,
           desc: card.dataset.desc,
@@ -3406,6 +3433,9 @@
         card.querySelectorAll(".waitlist-open").forEach(function (btn) {
           btn.setAttribute("aria-label", "Join the waitlist for " + card.dataset.name);
         });
+        card.addEventListener("pointerenter", function () { loadCardBack(card); });
+        card.addEventListener("mouseenter", function () { loadCardBack(card); });
+        card.addEventListener("focusin", function () { loadCardBack(card); });
         card.addEventListener("click", function (e) {
           openViewer(card, !!e.target.closest(".waitlist-open"));
         });
@@ -3740,6 +3770,7 @@
 
   <script>
   (function () {
+    var ACCOUNT_PREVIEW_ENABLED = false;
     var KEY = "ats-account-preview";
     var ad = document.getElementById("account-drawer");
     var btn = document.getElementById("account-btn");
@@ -3753,6 +3784,13 @@
     };
     var current = "signin";
     if (!ad || !btn) return;
+    if (!ACCOUNT_PREVIEW_ENABLED) {
+      btn.hidden = true;
+      ad.hidden = true;
+      ad.classList.remove("open");
+      window.ATSAccount = { open: function () {}, close: function () {}, show: function () {} };
+      return;
+    }
 
     function session() {
       try { return JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { return null; }
@@ -3900,7 +3938,7 @@
   <script>
     (function () {
       function openFromHash() {
-        if (location.hash === "#account" && window.ATSAccount) window.ATSAccount.open();
+        if (location.hash === "#account") return;
       }
       document.querySelectorAll("[data-ft-account]").forEach(function (a) {
         a.addEventListener("click", function (e) {
