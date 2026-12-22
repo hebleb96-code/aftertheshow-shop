@@ -208,6 +208,7 @@ main { flex: 1; }
   background-size: 0% 1px; background-position: 0 100%; transition: background-size 0.25s ease, opacity 0.2s;
 }
 .ft-col a:hover, .ft-col a:focus-visible { background-size: 100% 1px; }
+.ft-col a[hidden] { display: none !important; }
 .ft-form { display: flex; align-items: stretch; width: 100%; border-bottom: 1px solid; }
 .ft-form input {
   flex: 1; min-width: 0; padding: 0.8rem 0; font-size: 0.9rem; font-weight: 300;
